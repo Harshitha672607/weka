@@ -29,7 +29,7 @@ import weka.core.*;
  * datasets. Currently doesn't like string attributes.
  *
  * @author Len Trigg (len@intelligenesis.net)
- * @version $Revision: 1.1 $
+ * @version $Revision: 1.2 $
  */
 public class ObfuscateFilter extends Filter {
 
@@ -106,8 +106,7 @@ public class ObfuscateFilter extends Filter {
       resetQueue();
       m_NewBatch = false;
     }
-    double [] newVals = instance.toDoubleArray();
-    push(new Instance(instance.weight(), newVals));
+    push((Instance)instance.copy());
     return true;
   }
 
