@@ -39,6 +39,10 @@ public class SparseInstance extends Instance {
   /** The maximum number of values that can be stored. */
   protected int m_NumAttributes;
 
+  protected SparseInstance() {
+
+  }
+
   /**
    * Constructor that generates a sparse instance from the given
    * instance. Reference to the dataset is set to null.
@@ -135,8 +139,25 @@ public class SparseInstance extends Instance {
   public SparseInstance(double weight, double[] attValues,
 			int[] indices, int maxNumValues){
     
-    m_AttValues = attValues;
-    m_Indices = indices;
+    int vals = 0; 
+    m_AttValues = new double [attValues.length];
+    m_Indices = new int [indices.length];
+    for (int i = 0; i < attValues.length; i++) {
+      if (attValues[i] != 0) {
+        m_AttValues[vals] = attValues[i];
+        m_Indices[vals] = indices[i];
+        vals++;
+      }
+    }
+    if (vals != attValues.length) {
+      // Need to truncate.
+      double [] newVals = new double[vals];
+      System.arraycopy(m_AttValues, 0, newVals, 0, vals);
+      m_AttValues = newVals;
+      int [] newIndices = new int[vals];
+      System.arraycopy(m_Indices, 0, newIndices, 0, vals);
+      m_Indices = newIndices;
+    }
     m_Weight = weight;
     m_NumAttributes = maxNumValues;
     m_Dataset = null;
@@ -184,7 +205,7 @@ public class SparseInstance extends Instance {
    *
    * @return the shallow copy
    */
-  public final Object copy() {
+  public Object copy() {
 
     return new SparseInstance(this);
   }
@@ -205,7 +226,7 @@ public class SparseInstance extends Instance {
    *
    * @param attIndex the attribute's index
    */
-  public final boolean isMissing(int attIndex) {
+  public boolean isMissing(int attIndex) {
 
     if (Double.isNaN(value(attIndex))) {
       return true;
@@ -281,7 +302,7 @@ public class SparseInstance extends Instance {
    */
   public int numValues() {
 
-    return m_AttValues.length;
+    return m_Indices.length;
   }
 
   /** 
@@ -293,7 +314,7 @@ public class SparseInstance extends Instance {
    * @param array containing the means and modes
    * @exception Exception if numbers of attributes are unequal
    */
-  public final void replaceMissingValues(double[] array) 
+  public void replaceMissingValues(double[] array) 
        throws Exception {
 	 
     if ((array == null) || (array.length != m_NumAttributes)) {
@@ -331,7 +352,7 @@ public class SparseInstance extends Instance {
    * attribute is nominal (or a string) then this is the new value's
    * index as a double).  
    */
-  public final void setValue(int attIndex, double value) {
+  public void setValue(int attIndex, double value) {
 
     int index = locateIndex(attIndex);
     
@@ -381,7 +402,7 @@ public class SparseInstance extends Instance {
    * attribute is nominal (or a string) then this is the new value's
    * index as a double).  
    */
-  public final void setValueSparse(int indexOfIndex, double value) {
+  public void setValueSparse(int indexOfIndex, double value) {
 
     if (value != 0) {
       double[] tempValues = new double[m_AttValues.length];
@@ -407,7 +428,7 @@ public class SparseInstance extends Instance {
    *
    * @return an array containing all the instance attribute values
    */
-  public final double[] toDoubleArray() {
+  public double[] toDoubleArray() {
 
     double[] newValues = new double[m_NumAttributes];
     for (int i = 0; i < m_AttValues.length; i++) {
