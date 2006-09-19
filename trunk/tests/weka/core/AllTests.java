@@ -33,7 +33,7 @@ import junit.framework.TestSuite;
  * java weka.core.AllTests
  *
  * @author FracPete (frapcete at waikato dot ac dot nz)
- * @version $Revision: 1.2 $
+ * @version $Revision: 1.3 $
  */
 public class AllTests 
   extends WekaTestSuite {
@@ -55,6 +55,8 @@ public class AllTests
     // TODO: fix all errors
     //suite.addTest(OptionHandlersTest.suite());
     
+    suite.addTest(weka.core.converters.AllTests.suite());
+
     return suite;
   }
 
