@@ -33,7 +33,7 @@ import junit.framework.TestSuite;
  * java weka.core.AllTests
  *
  * @author FracPete (frapcete at waikato dot ac dot nz)
- * @version $Revision: 1.4 $
+ * @version $Revision: 1.5 $
  */
 public class AllTests 
   extends WekaTestSuite {
@@ -57,6 +57,9 @@ public class AllTests
     
     // converters
     suite.addTest(weka.core.converters.AllTests.suite());
+    
+    // neighboursearch
+    suite.addTest(weka.core.neighboursearch.AllTests.suite());
     
     // tokenizers
     suite.addTest(weka.core.tokenizers.AllTests.suite());
