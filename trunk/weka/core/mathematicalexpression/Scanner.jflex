@@ -28,7 +28,7 @@ import java.io.*;
  * A scanner for mathematical expressions.
  *
  * @author FracPete (fracpete at waikato dot ac dot nz)
- * @version $Revision: 1.1 $
+ * @version $Revision: 1.2 $
  */
 %%
 %cup
@@ -36,7 +36,7 @@ import java.io.*;
 %class Scanner
 %{
   // Author: FracPete (fracpete at waikato dot ac dot nz)
-  // Version: $Revision: 1.1 $
+  // Version: $Revision: 1.2 $
   protected SymbolFactory sf;
 
   public Scanner(InputStream r, SymbolFactory sf){
@@ -87,12 +87,9 @@ import java.io.*;
 [A-Z]+ { return sf.newSymbol("Variable", sym.VARIABLE, new String(yytext())); }
 
 // whitespaces
-[ \t\f] { /* ignore white space. */ }
+[ \r\n\t\f] { /* ignore white space. */ }
 
 // various
-"\r\n" { return sf.newSymbol("EOL", sym.EOL); }
-"\n" { return sf.newSymbol("EOL", sym.EOL); }
-"\r" { return sf.newSymbol("EOL", sym.EOL); }
 "," { return sf.newSymbol("Comma", sym.COMMA); }
 "(" { return sf.newSymbol("Left Bracket", sym.LPAREN); }
 ")" { return sf.newSymbol("Right Bracket", sym.RPAREN); }
