@@ -347,3 +347,127 @@ d
 
 --------------090807080400020406080809--
 
+From: "Forman, George (data mining)" <george.forman@hp.com>
+Date: 24 February 2009 5:04:14 PM
+To: Mark Hall <mhall@pentaho.com>
+Subject: RE: bug report on Weka v3.6.0 for MathExpression when  
+dealing with SparseInstance
+
+Yes, I am.  These are published methods in the literature.
+
+Thanks, Mark.
+
+   George
+
+
+-----Original Message-----
+From: Mark Hall [mailto:mhall@pentaho.com]
+Sent: Monday, February 23, 2009 7:36 PM
+To: Forman, George (data mining)
+Subject: Re: bug report on Weka v3.6.0 for MathExpression when  
+dealing with SparseInstance
+
+Hi George,
+
+These methods are in the main trunk now and the Experimenter has been  
+updated to make them available. I forgot to ask before - are you OK  
+with giving copyright for these changes to the University of Waikato?
+
+Cheers,
+Mark.
+
+On 24/02/2009, at 12:27 PM, Forman, George (data mining) wrote:
+
+> Thanks.   Yes, I sent both my methods because I find that weighted
+> does not return the same number value as weightedFmeasure().
+>
+>   George
+>
+>
+> -----Original Message-----
+> From: Mark Hall [mailto:mhall@pentaho.com]
+> Sent: Monday, February 23, 2009 3:20 PM
+> To: Forman, George (data mining)
+> Subject: Re: bug report on Weka v3.6.0 for MathExpression when dealing
+> with SparseInstance
+>
+> Hi George,
+>
+> Looks good. I'll get those in there. Evaluation already has a weighted
+> macro-average, so I'll make a note in the javadoc that
+> macroFmeasure() is unweighted. I expect you'll be wanting these
+> methods made available in the Experimenter's list of metrics too.
+>
+> Thanks,
+> Mark.
+>
+> On 24/02/2009, at 11:48 AM, Forman, George (data mining) wrote:
+>
+>> Mark,
+>>
+>> While I'm at it...I'd like to contribute two additional methods for
+>> your class:  weka.classifiers.Evaluation
+>>
+>>
+>>         /** @return Macro-averaged F-measure.  If some classes not
+>> present in the test set, they're just skipped (since recall is
+>> undefined there anyway) */
+>>         public double macroFmeasure() {
+>>                 Stats rr = new Stats();
+>>                 for (int c = 0; c < m_NumClasses; c++) {
+>>                         if (numTruePositives(c)+numFalseNegatives
+>> (c) > 0) {// skip if no testing positive cases of this class
+>>                                 rr.add(fMeasure(c));
+>>                         }
+>>                 }
+>>                 rr.calculateDerived();
+>>                 return rr.mean;
+>>         }
+>>
+>>         /** @return Micro-averaged F-measure.  If some classes not
+>> present in the test set, they have no effect.
+>>         * Note: if the test set is *single-label*, then this is the
+>> same as accuracy.
+>>         */
+>>         public double microFmeasure() {
+>>                 double tp = 0;
+>>                 double fn = 0;
+>>                 double fp = 0;
+>>                 for (int c = 0; c < m_NumClasses; c++) {
+>>                         tp += numTruePositives(c);
+>>                         fn += numFalseNegatives(c);
+>>                         fp += numFalsePositives(c);
+>>                 }
+>>                 return 2*tp / (2*tp + fn + fp);
+>>         }
+>>
+>>
+>> -----Original Message-----
+>> From: Mark Hall [mailto:mhall@pentaho.com]
+>> Sent: Monday, February 23, 2009 1:36 PM
+>> To: Forman, George (data mining)
+>> Cc: Eibe Frank
+>> Subject: Re: bug report on Weka v3.6.0 for MathExpression when
+>> dealing with SparseInstance
+>>
+>> It's mid-morning here. Not that I'm adverse to morning naps though
+>> :-)
+>>
+>> Cheers,
+>> Mark.
+>>
+>> On 24/02/2009, at 10:30 AM, Forman, George (data mining) wrote:
+>>
+>>> Man, that was quick!   Don't you guys sleep over there on the other
+>>> side of the globe?!
+>>>
+>>> Thank you,
+>>>     George
+>>>
+>>>
+>>
+>>
+>>
+>>
+>>
+>
