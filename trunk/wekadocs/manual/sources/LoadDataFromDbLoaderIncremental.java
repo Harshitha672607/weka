@@ -50,6 +50,9 @@ public class LoadDataFromDbLoaderIncremental {
     DatabaseLoader loader = new DatabaseLoader();
     loader.setSource("jdbc_url", "the_user", "the_password");
     loader.setQuery("select * from whatsoever");
+    // it might be necessary to define the columns that uniquely identify
+    // a single row. Just provide them as comma-separated list:
+    // loader.setKeys("col1,col2,...");
     Instances structure = loader.getStructure();
     Instances data = new Instances(structure);
     Instance inst;

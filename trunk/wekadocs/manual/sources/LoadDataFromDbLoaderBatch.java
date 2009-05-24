@@ -47,8 +47,8 @@ public class LoadDataFromDbLoaderBatch {
 
     System.out.println("\nReading data...");
     DatabaseLoader loader = new DatabaseLoader();
-    loader.setSource("jdbc:mysql://localhost/weka", "root", "root");
-    loader.setQuery("select * from data");
+    loader.setSource("jdbc_url", "the_user", "the_password");
+    loader.setQuery("select * from whatsoever");
     Instances data = loader.getDataSet();
 
     System.out.println("\nHeader of dataset:\n");
