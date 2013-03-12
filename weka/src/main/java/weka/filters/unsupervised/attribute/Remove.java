@@ -1,16 +1,17 @@
 /*
- *   This program is free software: you can redistribute it and/or modify
- *   it under the terms of the GNU General Public License as published by
- *   the Free Software Foundation, either version 3 of the License, or
- *   (at your option) any later version.
+ *    This program is free software; you can redistribute it and/or modify
+ *    it under the terms of the GNU General Public License as published by
+ *    the Free Software Foundation; either version 2 of the License, or
+ *    (at your option) any later version.
  *
- *   This program is distributed in the hope that it will be useful,
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *   GNU General Public License for more details.
+ *    This program is distributed in the hope that it will be useful,
+ *    but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *    GNU General Public License for more details.
  *
- *   You should have received a copy of the GNU General Public License
- *   along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *    You should have received a copy of the GNU General Public License
+ *    along with this program; if not, write to the Free Software
+ *    Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
 /*
@@ -45,9 +46,7 @@ import java.util.Vector;
 
 /** 
  <!-- globalinfo-start -->
- * An filter that removes a range of attributes from the dataset. Will
- * re-order the remaining attributes if invert matching sense is turned
- * on and the attribute column indices are not specified in ascending
+ * An instance filter that removes a range of attributes from the dataset.
  * <p/>
  <!-- globalinfo-end -->
  * 
@@ -172,7 +171,6 @@ public class Remove
    */
   public Capabilities getCapabilities() {
     Capabilities result = super.getCapabilities();
-    result.disableAll();
 
     // attributes
     result.enableAllAttributes();
@@ -213,8 +211,7 @@ public class Remove
       Attribute keep = (Attribute)instanceInfo.attribute(current).copy();
       attributes.addElement(keep);
     }
-    //initInputLocators(instanceInfo, m_SelectedAttributes);
-    initInputLocators(getInputFormat(), m_SelectedAttributes);
+    initInputLocators(instanceInfo, m_SelectedAttributes);
     Instances outputFormat = new Instances(instanceInfo.relationName(),
 					   attributes, 0); 
     outputFormat.setClassIndex(outputClass);
@@ -272,12 +269,8 @@ public class Remove
    */
   public String globalInfo() {
 
-    return "A filter that removes a range of"
-      + " attributes from the dataset. Will " +
-                "re-order the remaining attributes " +
-                "if invert matching sense is turned " +
-                "on and the attribute column indices " +
-                "are not specified in ascending order.";
+    return "An instance filter that removes a range of"
+      + " attributes from the dataset.";
   }
 
   /**

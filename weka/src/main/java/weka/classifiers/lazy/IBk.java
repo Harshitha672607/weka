@@ -1,16 +1,17 @@
 /*
- *   This program is free software: you can redistribute it and/or modify
- *   it under the terms of the GNU General Public License as published by
- *   the Free Software Foundation, either version 3 of the License, or
- *   (at your option) any later version.
+ *    This program is free software; you can redistribute it and/or modify
+ *    it under the terms of the GNU General Public License as published by
+ *    the Free Software Foundation; either version 2 of the License, or
+ *    (at your option) any later version.
  *
- *   This program is distributed in the hope that it will be useful,
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *   GNU General Public License for more details.
+ *    This program is distributed in the hope that it will be useful,
+ *    but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *    GNU General Public License for more details.
  *
- *   You should have received a copy of the GNU General Public License
- *   along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *    You should have received a copy of the GNU General Public License
+ *    along with this program; if not, write to the Free Software
+ *    Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
 /*
@@ -24,7 +25,6 @@ package weka.classifiers.lazy;
 import weka.classifiers.Classifier;
 import weka.classifiers.AbstractClassifier;
 import weka.classifiers.UpdateableClassifier;
-import weka.classifiers.rules.ZeroR;
 import weka.core.Attribute;
 import weka.core.Capabilities;
 import weka.core.Instance;
@@ -182,9 +182,6 @@ public class IBk
 
   /** The number of attributes the contribute to a prediction. */
   protected double m_NumAttributesUsed;
-  
-  /** The default ZeroR model to use if there are no training instances */
-  protected ZeroR m_defaultModel;
   
   /**
    * IBk classifier. Simple instance-based learner that uses the class
@@ -513,9 +510,6 @@ public class IBk
 
     // Invalidate any currently cross-validation selected k
     m_kNNValid = false;
-    
-    m_defaultModel = new ZeroR();
-    m_defaultModel.buildClassifier(instances);
   }
 
   /**
@@ -559,8 +553,7 @@ public class IBk
   public double [] distributionForInstance(Instance instance) throws Exception {
 
     if (m_Train.numInstances() == 0) {
-      //throw new Exception("No training instances!");
-      return m_defaultModel.distributionForInstance(instance);
+      throw new Exception("No training instances!");
     }
     if ((m_WindowSize > 0) && (m_Train.numInstances() > m_WindowSize)) {
       m_kNNValid = false;
@@ -795,10 +788,6 @@ public class IBk
 
     if (m_Train == null) {
       return "IBk: No model built yet.";
-    }
-    
-    if (m_Train.numInstances() == 0) {
-      return "Warning: no training instances - ZeroR model used.";
     }
 
     if (!m_kNNValid && m_CrossValidate) {

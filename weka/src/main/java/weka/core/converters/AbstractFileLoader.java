@@ -1,16 +1,17 @@
 /*
- *   This program is free software: you can redistribute it and/or modify
- *   it under the terms of the GNU General Public License as published by
- *   the Free Software Foundation, either version 3 of the License, or
- *   (at your option) any later version.
+ *    This program is free software; you can redistribute it and/or modify
+ *    it under the terms of the GNU General Public License as published by
+ *    the Free Software Foundation; either version 2 of the License, or
+ *    (at your option) any later version.
  *
- *   This program is distributed in the hope that it will be useful,
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *   GNU General Public License for more details.
+ *    This program is distributed in the hope that it will be useful,
+ *    but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *    GNU General Public License for more details.
  *
- *   You should have received a copy of the GNU General Public License
- *   along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *    You should have received a copy of the GNU General Public License
+ *    along with this program; if not, write to the Free Software
+ *    Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
 /*
@@ -32,7 +33,6 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.net.URL;
 import java.util.Enumeration;
 import java.util.zip.GZIPInputStream;
 
@@ -51,7 +51,7 @@ public abstract class AbstractFileLoader
   protected String m_File = (new File(System.getProperty("user.dir"))).getAbsolutePath();
 
   /** Holds the determined structure (header) of the data set. */
-  protected transient Instances m_structure = null;
+  protected Instances m_structure = null;
 
   /** Holds the source of the data set. */
   protected File m_sourceFile = null;
@@ -148,24 +148,12 @@ public abstract class AbstractFileLoader
       }
       file = new File(fName);
       // set the source only if the file exists
-      if (file.exists() && file.isFile()) {
+      if (file.exists()) {
         if (file.getName().endsWith(getFileExtension() + FILE_EXTENSION_COMPRESSED)) {
           setSource(new GZIPInputStream(new FileInputStream(file)));
         } else {
           setSource(new FileInputStream(file));
         }
-      } else {
-        //System.out.println("Looking in classpath....");
-        // look for it as a resource in the classpath
-        
-        // forward slashes are platform independent for loading from the classpath...
-        String fnameWithCorrectSeparators = fName.replace(File.separatorChar, '/');
-        if (this.getClass().getClassLoader().
-            getResource(fnameWithCorrectSeparators) != null) {
-          //System.out.println("Found resource in classpath...");
-          setSource(this.getClass().getClassLoader().
-              getResourceAsStream(fnameWithCorrectSeparators));
-        }        
       }
    // }
   /*  catch (FileNotFoundException ex) {

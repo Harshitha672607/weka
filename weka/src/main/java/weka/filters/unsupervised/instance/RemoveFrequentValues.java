@@ -1,16 +1,17 @@
 /*
- *   This program is free software: you can redistribute it and/or modify
- *   it under the terms of the GNU General Public License as published by
- *   the Free Software Foundation, either version 3 of the License, or
- *   (at your option) any later version.
+ *    This program is free software; you can redistribute it and/or modify
+ *    it under the terms of the GNU General Public License as published by
+ *    the Free Software Foundation; either version 2 of the License, or
+ *    (at your option) any later version.
  *
- *   This program is distributed in the hope that it will be useful,
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *   GNU General Public License for more details.
+ *    This program is distributed in the hope that it will be useful,
+ *    but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *    GNU General Public License for more details.
  *
- *   You should have received a copy of the GNU General Public License
- *   along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *    You should have received a copy of the GNU General Public License
+ *    along with this program; if not, write to the Free Software
+ *    Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
 /*
@@ -74,7 +75,7 @@ import java.util.Vector;
  <!-- options-end -->
  *
  * @author FracPete (fracpete at waikato dot ac dot nz)
- * @version $Revision$
+ * @version $Revision: 1.5.2.1 $
  */
 public class RemoveFrequentValues 
    extends Filter 
@@ -466,9 +467,7 @@ public class RemoveFrequentValues
          newVals.addElement(oldAtt.value(selection[i]));
       }
       instanceInfo.deleteAttributeAt(m_AttIndex.getIndex());
-      Attribute newAtt = new Attribute(oldAtt.name(), newVals);
-      newAtt.setWeight(oldAtt.weight());
-      instanceInfo.insertAttributeAt(newAtt,
+      instanceInfo.insertAttributeAt(new Attribute(oldAtt.name(), newVals),
             m_AttIndex.getIndex());
       m_NominalMapping = new int [oldAtt.numValues()];
       for (i = 0; i < m_NominalMapping.length; i++) {
@@ -558,10 +557,6 @@ public class RemoveFrequentValues
       // value if m_ModifyHeader is set
       for (i = 0; i < getInputFormat().numInstances(); i++) {
          instance = getInputFormat().instance(i);
-         if (instance.isMissing(m_AttIndex.getIndex())) {
-           push(instance);
-           continue;
-         }
       
          if (m_Values.contains(instance.stringValue(m_AttIndex.getIndex()))) {
             if (getModifyHeader()) {
@@ -635,7 +630,7 @@ public class RemoveFrequentValues
     * @return		the revision
     */
    public String getRevision() {
-     return RevisionUtils.extract("$Revision$");
+     return RevisionUtils.extract("$Revision: 1.5.2.1 $");
    }
    
    /**
