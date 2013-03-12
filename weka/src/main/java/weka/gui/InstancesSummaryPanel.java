@@ -1,16 +1,17 @@
 /*
- *   This program is free software: you can redistribute it and/or modify
- *   it under the terms of the GNU General Public License as published by
- *   the Free Software Foundation, either version 3 of the License, or
- *   (at your option) any later version.
+ *    This program is free software; you can redistribute it and/or modify
+ *    it under the terms of the GNU General Public License as published by
+ *    the Free Software Foundation; either version 2 of the License, or
+ *    (at your option) any later version.
  *
- *   This program is distributed in the hope that it will be useful,
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *   GNU General Public License for more details.
+ *    This program is distributed in the hope that it will be useful,
+ *    but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *    GNU General Public License for more details.
  *
- *   You should have received a copy of the GNU General Public License
- *   along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *    You should have received a copy of the GNU General Public License
+ *    along with this program; if not, write to the Free Software
+ *    Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
 /*
@@ -94,7 +95,7 @@ public class InstancesSummaryPanel
     gbConstraints.anchor = GridBagConstraints.WEST;
     gbConstraints.fill = GridBagConstraints.HORIZONTAL;
     gbConstraints.gridy = 0;     gbConstraints.gridx = 1;
-    gbConstraints.weightx = 100; //gbConstraints.gridwidth = GridBagConstraints.RELATIVE;
+    gbConstraints.weightx = 100; gbConstraints.gridwidth = 3;
     gbLayout.setConstraints(m_RelationNameLab, gbConstraints);
     add(m_RelationNameLab);
     m_RelationNameLab.setBorder(BorderFactory.createEmptyBorder(0, 5, 0, 10));
@@ -128,7 +129,7 @@ public class InstancesSummaryPanel
     gbConstraints.anchor = GridBagConstraints.WEST;
     gbConstraints.fill = GridBagConstraints.HORIZONTAL;
     gbConstraints.gridy = 0;     gbConstraints.gridx = 3;
-    //gbConstraints.weightx = 100;
+    gbConstraints.weightx = 100;
     gbLayout.setConstraints(m_NumAttributesLab, gbConstraints);
     add(m_NumAttributesLab);
     m_NumAttributesLab.setBorder(BorderFactory.createEmptyBorder(0, 5,
@@ -146,7 +147,7 @@ public class InstancesSummaryPanel
     gbConstraints.anchor = GridBagConstraints.WEST;
     gbConstraints.fill = GridBagConstraints.HORIZONTAL;
     gbConstraints.gridy = 1;     gbConstraints.gridx = 3;
-    //gbConstraints.weightx = 100;
+    gbConstraints.weightx = 100;
     gbLayout.setConstraints(m_sumOfWeightsLab, gbConstraints);
     add(m_sumOfWeightsLab);
     m_sumOfWeightsLab.setBorder(BorderFactory.createEmptyBorder(0, 5,
@@ -170,7 +171,6 @@ public class InstancesSummaryPanel
   public void setInstances(Instances inst) {
     m_Instances = inst;
     m_RelationNameLab.setText(m_Instances.relationName());
-    m_RelationNameLab.setToolTipText(m_Instances.relationName());
     m_NumInstancesLab.setText("" + 
         ((m_showZeroInstancesAsUnknown && m_Instances.numInstances() == 0) 
             ? "?" 

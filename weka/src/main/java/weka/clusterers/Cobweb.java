@@ -1,16 +1,17 @@
 /*
- *   This program is free software: you can redistribute it and/or modify
- *   it under the terms of the GNU General Public License as published by
- *   the Free Software Foundation, either version 3 of the License, or
- *   (at your option) any later version.
+ *    This program is free software; you can redistribute it and/or modify
+ *    it under the terms of the GNU General Public License as published by
+ *    the Free Software Foundation; either version 2 of the License, or
+ *    (at your option) any later version.
  *
- *   This program is distributed in the hope that it will be useful,
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *   GNU General Public License for more details.
+ *    This program is distributed in the hope that it will be useful,
+ *    but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *    GNU General Public License for more details.
  *
- *   You should have received a copy of the GNU General Public License
- *   along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *    You should have received a copy of the GNU General Public License
+ *    along with this program; if not, write to the Free Software
+ *    Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
 /*
@@ -102,7 +103,7 @@ import java.util.Vector;
  <!-- options-end -->
  *
  * @author <a href="mailto:mhall@cs.waikato.ac.nz">Mark Hall</a>
- * @version $Revision$
+ * @version $Revision: 1.24.2.1 $
  * @see RandomizableClusterer
  * @see Drawable
  */
@@ -761,7 +762,7 @@ public class Cobweb
      * @return		the revision
      */
     public String getRevision() {
-      return RevisionUtils.extract("$Revision$");
+      return RevisionUtils.extract("$Revision: 1.24.2.1 $");
     }
   }
 
@@ -906,10 +907,7 @@ public class Cobweb
 
     // randomize the instances
     data = new Instances(data);
-    
-    if (getSeed() >= 0) {
-      data.randomize(new Random(getSeed()));
-    }
+    data.randomize(new Random(getSeed()));
 
     for (int i = 0; i < data.numInstances(); i++) {
       updateClusterer(data.instance(i));
@@ -946,9 +944,9 @@ public class Cobweb
 	break;
       }
 
-//      host.updateStats(instance, false);
+      host.updateStats(instance, false);
       temp = host.findHost(instance, true);
-//      host.updateStats(instance, true);
+      host.updateStats(instance, true);
       
       if (temp != null) {
 	host = temp;
@@ -1244,19 +1242,7 @@ public class Cobweb
    * @return		the revision
    */
   public String getRevision() {
-    return RevisionUtils.extract("$Revision$");
-  }
-  
-  /**
-   * Returns the tip text for this property
-   * 
-   * @return            tip text for this property suitable for
-   *                    displaying in the explorer/experimenter gui
-   */
-  public String seedTipText() {
-    String result = super.seedTipText() + " Use -1 for no randomization.";
-    
-    return result;
+    return RevisionUtils.extract("$Revision: 1.24.2.1 $");
   }
 
   /** 

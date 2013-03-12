@@ -1,16 +1,17 @@
 /*
- *   This program is free software: you can redistribute it and/or modify
- *   it under the terms of the GNU General Public License as published by
- *   the Free Software Foundation, either version 3 of the License, or
- *   (at your option) any later version.
+ *    This program is free software; you can redistribute it and/or modify
+ *    it under the terms of the GNU General Public License as published by
+ *    the Free Software Foundation; either version 2 of the License, or
+ *    (at your option) any later version.
  *
- *   This program is distributed in the hope that it will be useful,
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *   GNU General Public License for more details.
+ *    This program is distributed in the hope that it will be useful,
+ *    but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *    GNU General Public License for more details.
  *
- *   You should have received a copy of the GNU General Public License
- *   along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *    You should have received a copy of the GNU General Public License
+ *    along with this program; if not, write to the Free Software
+ *    Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
 /*
@@ -63,7 +64,7 @@ public abstract class AbstractClassifier
    *
    * @param instance the instance to be classified
    * @return the predicted most likely class for the instance or 
-   * Utils.missingValue() if no prediction is made
+   * Instance.missingValue() if no prediction is made
    * @exception Exception if an error occurred during the prediction
    */
   public double classifyInstance(Instance instance) throws Exception {
@@ -86,12 +87,12 @@ public abstract class AbstractClassifier
       if (max > 0) {
 	return maxIndex;
       } else {
-	return Utils.missingValue();
+	return Instance.missingValue();
       }
     case Attribute.NUMERIC:
       return dist[0];
     default:
-      return Utils.missingValue();
+      return Instance.missingValue();
     }
   }
 
@@ -116,7 +117,7 @@ public abstract class AbstractClassifier
     switch (instance.classAttribute().type()) {
     case Attribute.NOMINAL:
       double classification = classifyInstance(instance);
-      if (Utils.isMissingValue(classification)) {
+      if (Instance.isMissingValue(classification)) {
 	return dist;
       } else {
 	dist[(int)classification] = 1.0;
@@ -294,7 +295,7 @@ public abstract class AbstractClassifier
    * @param classifier		the classifier to run
    * @param options	the commandline options
    */
-  public static void runClassifier(Classifier classifier, String[] options) {
+  protected static void runClassifier(Classifier classifier, String[] options) {
     try {
       System.out.println(Evaluation.evaluateModel(classifier, options));
     } 

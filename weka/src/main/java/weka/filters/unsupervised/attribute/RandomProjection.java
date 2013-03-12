@@ -1,16 +1,17 @@
 /*
- *   This program is free software: you can redistribute it and/or modify
- *   it under the terms of the GNU General Public License as published by
- *   the Free Software Foundation, either version 3 of the License, or
- *   (at your option) any later version.
+ *    This program is free software; you can redistribute it and/or modify
+ *    it under the terms of the GNU General Public License as published by
+ *    the Free Software Foundation; either version 2 of the License, or
+ *    (at your option) any later version.
  *
- *   This program is distributed in the hope that it will be useful,
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *   GNU General Public License for more details.
+ *    This program is distributed in the hope that it will be useful,
+ *    but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *    GNU General Public License for more details.
  *
- *   You should have received a copy of the GNU General Public License
- *   along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *    You should have received a copy of the GNU General Public License
+ *    along with this program; if not, write to the Free Software
+ *    Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
 /*
@@ -24,8 +25,7 @@ package weka.filters.unsupervised.attribute;
 import weka.core.Attribute;
 import weka.core.Capabilities;
 import weka.core.FastVector;
-import weka.core.Instance; 
-import weka.core.DenseInstance;
+import weka.core.Instance;
 import weka.core.Instances;
 import weka.core.Option;
 import weka.core.OptionHandler;
@@ -103,7 +103,7 @@ import java.util.Vector;
  <!-- options-end -->
  *
  * @author Ashraf M. Kibriya (amk14@cs.waikato.ac.nz) 
- * @version $Revision$ [1.0 - 22 July 2003 - Initial version (Ashraf M. Kibriya)]
+ * @version $Revision: 1.10.2.1 $ [1.0 - 22 July 2003 - Initial version (Ashraf M. Kibriya)]
  */
 public class RandomProjection 
   extends Filter 
@@ -132,8 +132,8 @@ public class RandomProjection
   /** The types of distributions that can be used for 
   calculating the random matrix */
   public static final Tag [] TAGS_DSTRS_TYPE = {
-    new Tag(SPARSE1, "Sparse1"),
-    new Tag(SPARSE2, "Sparse2"),
+    new Tag(SPARSE1, "Sparse 1"),
+    new Tag(SPARSE2, "Sparse 2"),
     new Tag(GAUSSIAN, "Gaussian"),
   };
 
@@ -811,7 +811,7 @@ public class RandomProjection
         vals[m_k] = currentInstance.value(classIndex);
       }
 
-      newInstance = new DenseInstance(currentInstance.weight(), vals);
+      newInstance = new Instance(currentInstance.weight(), vals);
       newInstance.setDataset(getOutputFormat());
 
       return newInstance;
@@ -834,7 +834,7 @@ public class RandomProjection
       int index = instance.index(i);
       if (index != classIndex) {
         double value = instance.valueSparse(i);
-        if (!Utils.isMissingValue(value)) {
+        if (!Instance.isMissingValue(value)) {
           sum += m_rmatrix[rpIndex][index] * value;
         }
       }
@@ -890,7 +890,7 @@ public class RandomProjection
    * @return		the revision
    */
   public String getRevision() {
-    return RevisionUtils.extract("$Revision$");
+    return RevisionUtils.extract("$Revision: 1.10.2.1 $");
   }
 
   /**

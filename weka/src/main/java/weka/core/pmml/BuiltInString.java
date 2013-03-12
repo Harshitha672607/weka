@@ -1,29 +1,9 @@
-/*
- *   This program is free software: you can redistribute it and/or modify
- *   it under the terms of the GNU General Public License as published by
- *   the Free Software Foundation, either version 3 of the License, or
- *   (at your option) any later version.
- *
- *   This program is distributed in the hope that it will be useful,
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *   GNU General Public License for more details.
- *
- *   You should have received a copy of the GNU General Public License
- *   along with this program.  If not, see <http://www.gnu.org/licenses/>.
- */
-
-/*
- *    BuiltinString.java
- *    Copyright (C) 2008 University of Waikato, Hamilton, New Zealand
- *
- */
-
 package weka.core.pmml;
 
 import java.util.ArrayList;
 
 import weka.core.Attribute;
+import weka.core.FastVector;
 
 /**
  * Built-in function for uppercase, substring and trimblanks.
@@ -123,14 +103,14 @@ public class BuiltInString extends Function {
       if (m_func == StringFunc.SUBSTRING) {
         // there is no way we can compute the legal values for this attribute
         // in advance of the application of this function. So return a string attribute
-        m_outputDef = new Attribute("BuiltInStringResult:substring", (ArrayList<String>)null);
+        m_outputDef = new Attribute("BuiltInStringResult:substring", (weka.core.FastVector)null);
       }
       // for the other functions we can compute the resulting set of values
       Attribute inputVals = m_parameterDefs.get(0);
-      ArrayList<String> newVals = new ArrayList<String>();
+      FastVector newVals = new FastVector();
       for (int i = 0; i < inputVals.numValues(); i++) {
         String inVal = inputVals.value(i);
-        newVals.add(m_func.eval(new Object[] {inVal}));
+        newVals.addElement(m_func.eval(new Object[] {inVal}));
       }
       m_outputDef = new Attribute("BuiltInStringResult:" + m_func.toString(), newVals); 
     }

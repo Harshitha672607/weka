@@ -1,16 +1,17 @@
 /*
- *   This program is free software: you can redistribute it and/or modify
- *   it under the terms of the GNU General Public License as published by
- *   the Free Software Foundation, either version 3 of the License, or
- *   (at your option) any later version.
+ *    This program is free software; you can redistribute it and/or modify
+ *    it under the terms of the GNU General Public License as published by
+ *    the Free Software Foundation; either version 2 of the License, or
+ *    (at your option) any later version.
  *
- *   This program is distributed in the hope that it will be useful,
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *   GNU General Public License for more details.
+ *    This program is distributed in the hope that it will be useful,
+ *    but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *    GNU General Public License for more details.
  *
- *   You should have received a copy of the GNU General Public License
- *   along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *    You should have received a copy of the GNU General Public License
+ *    along with this program; if not, write to the Free Software
+ *    Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
 /*
@@ -24,7 +25,6 @@ package weka.core.neighboursearch;
 import weka.core.DistanceFunction;
 import weka.core.EuclideanDistance;
 import weka.core.Instance;
-import weka.core.DenseInstance;
 import weka.core.Instances;
 import weka.core.Option;
 import weka.core.RevisionUtils;
@@ -106,7 +106,7 @@ import java.util.Vector;
  * @author Gabi Schmidberger (gabi[at-the-rate]cs[dot]waikato[dot]ac[dot]nz)
  * @author Malcolm Ware (mfw4[at-the-rate]cs[dot]waikato[dot]ac[dot]nz)
  * @author Ashraf M. Kibriya (amk14[at-the-rate]cs[dot]waikato[dot]ac[dot]nz)
- * @version $Revision$
+ * @version $Revision: 1.1.2.2 $
  */
 public class KDTree
   extends NearestNeighbourSearch
@@ -712,13 +712,13 @@ public class KDTree
    * @return 		an enumeration of the measure names
    */
   public Enumeration enumerateMeasures() {
-    Vector<String> newVector = new Vector<String>();
+    Vector newVector = new Vector();
     newVector.addElement("measureTreeSize");
     newVector.addElement("measureNumLeaves");
     newVector.addElement("measureMaxDepth");
     if (m_Stats != null) {
       for (Enumeration e = m_Stats.enumerateMeasures(); e.hasMoreElements();) {
-        newVector.addElement((String)e.nextElement());
+        newVector.addElement(e.nextElement());
       }
     }
     return newVector.elements();
@@ -843,7 +843,7 @@ public class KDTree
         ownerIndex = i;
       }
     }
-    owner = (Instance)centers.instance(candidates[ownerIndex]).copy();
+    owner = new Instance(centers.instance(candidates[ownerIndex]));
 
     // are there other owners
     // loop also goes over already found owner, keeps order
@@ -860,7 +860,7 @@ public class KDTree
         owners[index++] = candidates[i];
       } else {
 
-        Instance competitor = (Instance)centers.instance(candidates[i]).copy();
+        Instance competitor = new Instance(centers.instance(candidates[i]));
         if
 
         // 3. point has larger distance to rectangle but still can compete
@@ -892,7 +892,7 @@ public class KDTree
   protected double distanceToHrect(KDTreeNode node, Instance x) throws Exception {
     double distance = 0.0;
 
-    Instance closestPoint = (Instance)x.copy();
+    Instance closestPoint = new Instance(x);
     boolean inside;
     inside = clipToInsideHrect(node, closestPoint);
     if (!inside)
@@ -956,7 +956,7 @@ public class KDTree
   protected boolean candidateIsFullOwner(KDTreeNode node, Instance candidate,
       Instance competitor) throws Exception {
     // get extreme point
-    Instance extreme = (Instance)candidate.copy();
+    Instance extreme = new Instance(candidate);
     for (int i = 0; i < m_Instances.numAttributes(); i++) {
       if ((competitor.value(i) - candidate.value(i)) > 0) {
         extreme.setValue(i, node.m_NodeRanges[i][MAX]);
@@ -1203,7 +1203,7 @@ public class KDTree
    * @return an enumeration of all the available options.
    */
   public Enumeration listOptions() {
-    Vector<Option> newVector = new Vector<Option>();
+    Vector newVector = new Vector();
     
     newVector.add(new Option(
 	"\tNode splitting method to use.\n"
@@ -1328,6 +1328,6 @@ public class KDTree
    * @return		the revision
    */
   public String getRevision() {
-    return RevisionUtils.extract("$Revision$");
+    return RevisionUtils.extract("$Revision: 1.1.2.2 $");
   }
 }
