@@ -34,7 +34,7 @@ import java.util.Enumeration;
 
 /**
  * <!-- globalinfo-start -->
- * Generates a QDA model by fitting a multivariate Gaussian to each class using maximum likelihood and applying Bayes' rule.
+ * Generates a QDA. The covariance matrices are estimated using maximum likelihood from the per-class data.
  * <p/>
  * <!-- globalinfo-end -->
  *
@@ -58,10 +58,10 @@ import java.util.Enumeration;
  * @author Eibe Frank, University of Waikato
  * @version $Revision: 10382 $
  */
-public class QDA extends AbstractClassifier {
+public class QDA extends AbstractClassifier implements WeightedInstancesHandler {
   
   /** for serialization */
-  static final long serialVersionUID = -9113383698193689291L;
+  static final long serialVersionUID = -9113383498193689291L;
 
   /** Holds header of training date */
   protected Instances m_Data;
@@ -82,7 +82,7 @@ public class QDA extends AbstractClassifier {
    * Global info for this classifier.
    */
   public String globalInfo() {
-    return "Generates a QDA model by fitting a multivariate Gaussian to each class using maximum likelihood and applying Bayes' rule.";
+    return "Generates a QDA model. The covariance matrices are estimated using maximum likelihood from the per-class data.";
   }
 
   /**
@@ -253,21 +253,10 @@ public class QDA extends AbstractClassifier {
       }
     }
 
-    // Normalize arrays of weights
-    for (int i = 0; i < insts.numClasses(); i++) {
-      try {
-        Utils.normalize(weights[i]);
-      } catch (Exception e) {
-        System.err.println("Warning: couldn't normalize instance weights for class, skipping class " +
-            insts.classAttribute().value(i));
-        weights[i] = null;
-      }
-    }
-
     // Establish estimator for each class
     m_Estimators = new MultivariateGaussianEstimator[insts.numClasses()];
     for (int i = 0; i < insts.numClasses(); i++) {
-      if (weights[i] != null) {
+      if (sumOfWeightsPerClass[i] > 0) {
         m_Estimators[i] = new MultivariateGaussianEstimator();
         m_Estimators[i].setRidge(getRidge());
         m_Estimators[i].estimate(data[i], weights[i]);
@@ -278,7 +267,7 @@ public class QDA extends AbstractClassifier {
     m_LogPriors = new double[insts.numClasses()];
     double sumOfWeights = Utils.sum(sumOfWeightsPerClass);
     for (int i = 0; i < insts.numClasses(); i++) {
-      if (weights[i] != null) {
+      if (sumOfWeightsPerClass[i] > 0) {
         m_LogPriors[i] = Math.log(sumOfWeightsPerClass[i]) - Math.log(sumOfWeights);
       }
     }
