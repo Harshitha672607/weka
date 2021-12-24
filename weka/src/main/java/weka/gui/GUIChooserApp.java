@@ -43,6 +43,7 @@ import weka.gui.explorer.Explorer;
 import weka.gui.graphvisualizer.GraphVisualizer;
 import weka.gui.knowledgeflow.KnowledgeFlowApp;
 import weka.gui.knowledgeflow.MainKFPerspective;
+import weka.gui.scripting.JythonPanel;
 import weka.gui.sql.SqlViewer;
 import weka.gui.treevisualizer.Node;
 import weka.gui.treevisualizer.NodePlace;
@@ -142,7 +143,7 @@ public class GUIChooserApp extends JFrame {
   /** The weka image */
   Image m_weka = Toolkit.getDefaultToolkit().getImage(
     GUIChooserApp.class.getClassLoader().getResource(
-      "weka/gui/images/weka_background.gif"));
+      "weka/gui/images/weka_background_new.png"));
 
   /** filechooser for the TreeVisualizer */
   protected WekaFileChooser m_FileChooserTreeVisualizer = new WekaFileChooser(
@@ -282,6 +283,9 @@ public class GUIChooserApp extends JFrame {
     wekaPan.setToolTipText("Weka, a native bird of New Zealand");
     ImageIcon wii = new ImageIcon(m_weka);
     JLabel wekaLab = new JLabel(wii);
+    wekaLab.setToolTipText("Western Weka, Gallirallus australis australis, "
+      + "collected 16 April 1987, Addison's Flat, Westport, New Zealand. "
+      + "Field collection 1978 - 2004. CC BY 4.0. Te Papa");
     wekaPan.add(wekaLab, BorderLayout.CENTER);
     String infoString =
       "<html>" + "<font size=-2>"
@@ -968,7 +972,25 @@ public class GUIChooserApp extends JFrame {
             tigerJythonClass.getMethod("main", String[].class).invoke(null,
                     args);
           } catch (Exception ex) {
-	      ex.printStackTrace();
+
+            // Default to built-in console
+            final JythonPanel jythonPanel = new JythonPanel();
+            final JFrame frame = Utils.getWekaJFrame(jythonPanel.getPlainTitle(), m_Self);
+            frame.setJMenuBar(jythonPanel.getMenuBar());
+            frame.getContentPane().add(jythonPanel, BorderLayout.CENTER);
+            frame.addWindowListener(new WindowAdapter() {
+              @Override
+              public void windowClosing(WindowEvent w) {
+                if (checkWindowShouldBeClosed(w)) {
+                  disposeWindow(frame, this);
+                }
+              }
+            });
+            frame.pack();
+            frame.setSize(1024, 768);
+            frame.setLocationRelativeTo(m_Self);
+            frame.setVisible(true);
+            m_Frames.add(frame);
           }
         }
       });
@@ -1603,7 +1625,7 @@ public class GUIChooserApp extends JFrame {
 
     /** Default value for LAF */
     protected static final String LAF =
-      "javax.swing.plaf.nimbus.NimbusLookAndFeel";
+      "com.formdev.flatlaf.FlatLightLaf";
 
     private static final long serialVersionUID = -8524894440289936685L;
 
