@@ -41,7 +41,7 @@ The [JNILoader](https://github.com/fommil/jniloader) will attempt to load the im
 All major operating systems are supported out-of-the-box:
 
 * OS X (`x86_64`, `aarch64`)
-* Linux (`i686`, `x86_64`, Raspberry Pi `armhf`) (**must have `libgfortran3` installed**)
+* Linux (`i686`, `x86_64`, `aarch64`) (**must have `libgfortran5` installed**)
 * Windows (32 and 64 bit)
 
 
