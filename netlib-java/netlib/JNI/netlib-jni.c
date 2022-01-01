@@ -1,5 +1,5 @@
 #include <netlib-jni.h>
-#include <cblas.h>
+#include <../CBLAS/cblas.h>
 
 // these CBLAS get* helpers are really irritating because
 // the first thing the cblas_ methods do is to do a reverse

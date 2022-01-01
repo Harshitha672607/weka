@@ -14,22 +14,16 @@
     <packaging>so</packaging>
 
     <!--
-    This is built natively for Linux aarch64 on an AArch64 architecture.
+    This is built using a cross-compiler.
 
-    DO NOT INSTALL OPENBLAS at compile time or it will (unexplicably)
-    be added to the link path.
+     sudo apt install gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu gfortran-aarch64-linux-gnu
 
-    It is impossible to compile a library on Ubuntu that has static
-    references to the fortran libraries, as the static fortran library
-    has not been compiled with -fPIC. The only workaround would be
-    to compile gcc from scratch, with the flags added, and then compile
-    these natives. That is not a wise move.
+    Get the aarch64 Open JDK (e.g., Zulu) and install into
 
-    Don't forget to enable your optimised system libraries at runtime!
-        (double dashes below... damn you XML!)
+      /opt/linux-aarch64/jdk8
+        
+    and execute download_aarch64_libraries.sh.
 
-        sudo update-alternatives - -config libblas.so.3
-        sudo update-alternatives - -config liblapack.so.3
     -->
     <properties>
         <netlib.src>../../../netlib</netlib.src>
@@ -66,8 +60,18 @@
                 <extensions>true</extensions>
                 <configuration>
                     <javahOS>linux</javahOS>
+		    <jdkIncludePath>/opt/linux-aarch64/jdk8/include</jdkIncludePath>
+                    <compilerExecutable>aarch64-linux-gnu-gcc</compilerExecutable>
+                    <linkerExecutable>aarch64-linux-gnu-gcc</linkerExecutable>
+                    <compilerStartOptions>
+                        <compilerStartOption>-Os</compilerStartOption>
+                        <compilerStartOption>-I/opt/linux-aarch64/usr/include/aarch64-linux-gnu</compilerStartOption>
+                    </compilerStartOptions>
+
                     <linkerMiddleOptions>
-                        <linkerMiddleOption>-shared</linkerMiddleOption>
+                        <linkerMiddleOption>-L/opt/linux-aarch64/usr/lib/aarch64-linux-gnu/blas</linkerMiddleOption>
+                        <linkerMiddleOption>-L/opt/linux-aarch64/usr/lib/aarch64-linux-gnu/lapack</linkerMiddleOption>
+    <linkerMiddleOption>-shared</linkerMiddleOption>
                         <linkerMiddleOption>-lgfortran</linkerMiddleOption>
                         <linkerMiddleOption>-lblas</linkerMiddleOption>
                         <linkerMiddleOption>-llapack</linkerMiddleOption>

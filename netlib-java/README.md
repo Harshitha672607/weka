@@ -21,7 +21,9 @@ mvn install
 and then, to generate platform-specific ref and system .jar files, e.g., on Intel Macs:
 
 ```
-cd native_system/osx-x86_64/
+cd native_system
+mvn install
+cd osx-x86_64
 mvn install
 cd ../..
 ```

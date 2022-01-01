@@ -87,7 +87,7 @@
                                 <exclude>${prefer.f2j}</exclude>
                                 <cblas_hack>true</cblas_hack>
                                 <includes>
-                                    <param>cblas.h</param>
+                                    <param>../../${netlib.src}/CBLAS/cblas.h</param>
                                 </includes>
                             </configuration>
                         </execution>
@@ -156,7 +156,7 @@
                             <compilerMiddleOption>-Wall -fPIC -DADD_</compilerMiddleOption>
                             <compilerMiddleOption>-fdata-sections</compilerMiddleOption>
                             <compilerMiddleOption>-ffunction-sections</compilerMiddleOption>
-                            <compilerMiddleOption> -fallow-argument-mismatch</compilerMiddleOption>
+                            <!-- <compilerMiddleOption> -fallow-argument-mismatch</compilerMiddleOption> -->
                         </compilerMiddleOptions>
                         <linkerStartOptions>
                             <linkerStartOption>-O3</linkerStartOption>
