@@ -73,7 +73,7 @@
                     <jdkIncludePath>/opt/linux-i686/jdk8/include</jdkIncludePath>
                     <compilerEndOptions>
                         <compilerEndOption>-m32</compilerEndOption>
-                        <compilerEndOption>-I/opt/linux-i686/usr/include/</compilerEndOption>
+                        <compilerEndOption>-I/opt/linux-i686/usr/include/i386-linux-gnu/</compilerEndOption>
                     </compilerEndOptions>
                     <linkerEndOptions>
                         <linkerEndOption>-m32</linkerEndOption>

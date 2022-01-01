@@ -14,7 +14,13 @@
     <packaging>so</packaging>
 
     <!--
-    This is built natively for Linux aarch64 on an AArch64 architecture.
+    This is built using a cross-compiler.
+
+     sudo apt install gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu gfortran-aarch64-linux-gnu
+
+    Get the aarch64 Open JDK (e.g., Zulu) and install into
+
+      /opt/linux-aarch64/jdk8
 
     It is impossible to compile a library on Ubuntu that has static
     references to the fortran libraries, as the static fortran library

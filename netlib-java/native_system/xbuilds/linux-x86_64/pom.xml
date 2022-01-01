@@ -14,11 +14,11 @@
     <packaging>so</packaging>
 
     <!--
-    This is built natively for Linux x86_64 on an x86_64 architecture.
-    Ubuntu Wheezy is best as it compiles for GLIBC_2.2.5 whereas Ubuntu
-    requires the more recent GLIBC_2.13.
+    Use JDK 8 to build this so that javah is available (and, conveniently, the bytecode version will be right).
 
-      sudo apt-get install gfortran openjdk-7-jdk libblas-dev liblapack-dev
+  This is built natively for Linux x86_64 on an x86_64 architecture.
+  
+      sudo apt-get install gfortran openjdk-8-jdk-headless libblas-dev liblapack-dev
 
     DO NOT INSTALL OPENBLAS at compile time or it will (unexplicably)
     be added to the link path.

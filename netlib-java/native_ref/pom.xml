@@ -77,7 +77,7 @@
                                 <exclude>${prefer.f2j}</exclude>
                                 <cblas_hack>true</cblas_hack>
                                 <includes>
-                                    <param>cblas.h</param>
+                                    <param>../../${netlib.src}/CBLAS/cblas.h</param>
                                 </includes>
                             </configuration>
                         </execution>

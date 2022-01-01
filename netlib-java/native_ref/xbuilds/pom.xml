@@ -46,7 +46,7 @@
 	<modules>
           <module>linux-x86_64</module>
           <module>linux-i686</module>
-          <module>linux-armhf</module>
+          <module>linux-aarch64</module>
 	</modules>
       </profile>
     </profiles>

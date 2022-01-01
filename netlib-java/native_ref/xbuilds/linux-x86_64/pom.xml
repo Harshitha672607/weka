@@ -17,10 +17,8 @@
     Use JDK 8 to build this so that javah is available (and, conveniently, the bytecode version will be right).
 
     This is built natively for Linux x86_64 on an x86_64 architecture.
-    Ubuntu Wheezy is best as it compiles for GLIBC_2.2.5 whereas Ubuntu
-    requires the more recent GLIBC_2.13.
 
-      sudo apt-get install gfortran openjdk-7-jdk
+      sudo apt-get install gfortran openjdk-8-jdk-headless
 
     It is impossible to compile a library on Ubuntu that has static
     references to the fortran libraries, as the static fortran library

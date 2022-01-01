@@ -14,16 +14,11 @@
     <packaging>so</packaging>
 
     <!--
-    This is built for Linux i686 on an x86_64 architecture.
+    To build for Linux i686 on an x86_64 architecture:
 
       sudo apt-get install libc6-dev-i386 gfortran-multilib
 
-    get the 32 bit JDK from
-
-
-      https://cdn.azul.com/zulu/bin/zulu8.58.0.13-ca-jdk8.0.312-linux_i686.tar.gz
-
-    and install into
+    Get the 32 bit Open JDK (e.g., Zulu) and install into
 
       /opt/linux-i686/jdk8
 
