@@ -141,7 +141,7 @@ public final class RidgeRegressionSplitInfo implements Cloneable, Serializable,
     }
     m.set(numAttributes - 1, 1.0);
     Vector z = AI.mult(m, new DenseVector(numAttributes));
-    AI.rank1(add ? -1.0 / (1 + z.dot(m)) : 1.0 / (1 - z.dot(m)), z, z);
+    AI.rank1(add ? -1.0 / (1 + z.dot(m)) : 1.0 / (1 - z.dot(m)), z);
   }
 
   /**
@@ -165,11 +165,8 @@ public final class RidgeRegressionSplitInfo implements Cloneable, Serializable,
           independentTransposed.set(index++, i, insts.instance(i).value(j));
         }
       }
-    }
-    for (int i = 0; i < numInstances; i++) {
       independentTransposed.set(numAttributes - 1, i, 1.0);
     }
-    //return new UpperSPDDenseMatrix(numAttributes).rank1(independentTransposed);
     return new DenseMatrix(numAttributes, numAttributes).rank1(independentTransposed);
   }
 
@@ -194,7 +191,7 @@ public final class RidgeRegressionSplitInfo implements Cloneable, Serializable,
       }
     }
     vals.set(numAttributes - 1, 1.0);
-    G.rank1(add ? 1 : -1, vals, vals);
+    G.rank1(add ? 1 : -1, vals);
   }
 
   /**
