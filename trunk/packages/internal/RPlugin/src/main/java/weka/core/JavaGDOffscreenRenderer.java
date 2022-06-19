@@ -185,13 +185,14 @@ public class JavaGDOffscreenRenderer extends JGDPanel implements JavaGDNotifier 
 
     RSessionAPI eng = null;
     Object session = new Object();
-
+    BasicRLogger rLogger = new BasicRLogger();
     // we can reference RSessionImpl directly here because we get injected
     // into the root class loader (and never get loaded by child class loaders)
     if (RSessionImpl.rAvailable()) {
       try {
 
         eng = RSessionImpl.acquireSession(session);
+        eng.setLog(session, rLogger);
 
         if (!s_javaGD_checked) {
           s_javaGD_available = eng.loadLibrary(session, "JavaGD");
@@ -216,6 +217,7 @@ public class JavaGDOffscreenRenderer extends JGDPanel implements JavaGDNotifier 
           eng.parseAndEval(session, "JavaGD(width=800, height=600)");
         }
       } catch (Exception ex) {
+        System.err.println(rLogger.getLogBuffer());
         ex.printStackTrace();
       } finally {
         RSessionImpl.releaseSession(session);
