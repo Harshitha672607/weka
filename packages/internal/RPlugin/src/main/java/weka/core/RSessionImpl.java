@@ -62,7 +62,7 @@ import org.rosuda.REngine.REngineOutputInterface;
  *
  * @author Mark Hall (mhall{[at]}pentaho{[dot]}com)
  * @author Eibe Frank
- * @version $Revision: 15908 $
+ * @version $Revision: 15966 $
  */
 public class RSessionImpl implements RSessionAPI, REngineCallbacks,
                                      REngineOutputInterface {
@@ -90,7 +90,7 @@ public class RSessionImpl implements RSessionAPI, REngineCallbacks,
   /** The CWD when an R session is acquired. We reset the CWD to this when the R session is dropped. */
   private static String s_CWD;
 
-  private static boolean s_debug;
+  private static boolean s_debug = true;
 
   /**
    * Create a new REngine instance to use (if necessary)
@@ -437,6 +437,7 @@ public class RSessionImpl implements RSessionAPI, REngineCallbacks,
 
       // Now try to load library
       REXP result = parseAndEval(requester, "library(" + libraryName + ", logical.return = TRUE)");
+      System.err.println(getConsoleBuffer(requester));
       if (result.isLogical()) {
         if (!((REXPLogical) result).isTRUE()[0]) {
           result = parseAndEval(requester, "library(" + libraryName + ", logical.return = TRUE)");

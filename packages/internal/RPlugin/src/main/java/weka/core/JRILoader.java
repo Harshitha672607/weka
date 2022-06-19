@@ -33,6 +33,8 @@ import java.io.InputStreamReader;
 import java.io.BufferedReader;
 import java.util.regex.Pattern;
 import java.util.regex.Matcher;
+import java.util.Map;
+import java.lang.reflect.Field;
 
 import com.sun.jna.platform.win32.Advapi32Util;
 import static com.sun.jna.platform.win32.WinReg.HKEY_LOCAL_MACHINE;
@@ -44,7 +46,7 @@ import static com.sun.jna.platform.win32.WinReg.HKEY_CURRENT_USER;
  * 
  * @author Mark Hall (mhall{[at]}pentaho{[dot]}com)
  * @author Eibe Frank
- * @version $Revision: 15908 $
+ * @version $Revision: 15966 $
  */
 public class JRILoader {
 
@@ -56,7 +58,7 @@ public class JRILoader {
 
   private static String s_rHome;
 
-  private static boolean s_debug;
+  private static boolean s_debug = true;
 
   /**
    * Get environment variable. Try Java's cache of environment first. If that fails (i.e. value is empty
@@ -80,6 +82,28 @@ public class JRILoader {
       }
     }
     return value;
+  }
+
+  /**
+   *  Sets the environment variable in both the Java cache and the actual process environment
+   */
+  public static int setenv(String name, String value) {
+
+    if (SetEnvironmentVariables.INSTANCE.setenv(name, value, 0) != 0) {
+      System.err.println("Failed to set environment variable " + name + " in process environment");
+      return 1;
+    }
+    try {
+      Map<String, String> env = System.getenv();
+      Field field = env.getClass().getDeclaredField("m");
+      field.setAccessible(true);
+      ((Map<String, String>) field.get(env)).put(name, value);
+      System.err.println(System.getenv(name));
+    } catch (Exception e) {
+      System.err.println("Failed to set environment variable " + name + " in Java cache");
+      return 1;
+    }
+    return 0;
   }
 
   /**
@@ -142,8 +166,7 @@ public class JRILoader {
         if (s_debug) {
           System.err.println("Setting JAVA_HOME to " + javaHome);
         }
-        if (SetEnvironmentVariables.INSTANCE.setenv("JAVA_HOME", javaHome, 0) != 0) {
-          System.err.println("Failed to set JAVA_HOME.");
+        if (setenv("JAVA_HOME", javaHome) != 0) {
           s_rHome = null;
           return false;
         }
@@ -207,8 +230,7 @@ public class JRILoader {
         if (s_debug) {
           System.err.println("Setting R_HOME to " + s_rHome);
         }
-        if (SetEnvironmentVariables.INSTANCE.setenv("R_HOME", s_rHome, 0) != 0) {
-          System.err.println("Failed to set R_HOME.");
+        if (setenv("R_HOME", s_rHome) != 0) {
           s_rHome = null;
           return false;
         }
@@ -236,10 +258,8 @@ public class JRILoader {
           if (System.getenv("ProgramFiles(x86)") != null) {
             subFolderName = "x64";
           }
-          if (SetEnvironmentVariables.INSTANCE.setenv("PATH", s_rHome + File.separator +
-                  "bin" + File.separator + subFolderName +
-                  File.pathSeparator + PATH, 0) != 0) {
-            System.err.println("Could not add " + subFolderName + " folder in R's home to PATH.");
+          if (setenv("PATH", s_rHome + File.separator + "bin" + File.separator + subFolderName +
+                  File.pathSeparator + PATH) != 0) {
             s_rHome = null;
             return false;
           }
@@ -281,7 +301,7 @@ public class JRILoader {
             Pattern pat = Pattern.compile("\"([^\"]*)\"");
             Matcher m = pat.matcher(firstLine);
             if (!m.find()) {
-              System.err.println("Failed to extract valid library folder from information return by Sys.getenv(\"R_LIBS_USER\"): " +
+              System.err.println("Failed to extract valid library folder from information returned by Sys.getenv(\"R_LIBS_USER\"): " +
                       firstLine);
               s_rHome = null;
               return false;
@@ -306,8 +326,7 @@ public class JRILoader {
         if (s_debug) {
           System.err.println("Setting R_LIBS_USER to " + rLibsUser);
         }
-        if (SetEnvironmentVariables.INSTANCE.setenv("R_LIBS_USER", rLibsUser, 0) != 0) {
-          System.err.println("Failed to set R_LIBS_USER.");
+        if (setenv("R_LIBS_USER", rLibsUser) != 0) {
           s_rHome = null;
           return false;
         }
@@ -575,6 +594,7 @@ public class JRILoader {
     byte[] byteCodeAPI = getByteCode("/weka/core/RSessionAPI.bytecode");
     byte[] byteCodeGDL = getByteCode("/weka/core/JavaGDListener.bytecode");
     byte[] byteCodeGD = getByteCode("/weka/core/JavaGDOffscreenRenderer.bytecode");
+    byte[] byteCodeBasicRLogger = getByteCode("/weka/core/BasicRLogger.bytecode");
     byte[] byteCodeRSession = getByteCode("/weka/core/RSessionImpl.bytecode");
     byte[] byteCodeJRINative = getByteCode("/weka/core/JRINativeLoader.bytecode");
     byte[] byteCodeJavaGDNotifier = getByteCode("/weka/core/JavaGDNotifier.bytecode");
@@ -640,6 +660,8 @@ public class JRILoader {
         byteCodeJavaGDNotifier, 0, byteCodeJavaGDNotifier.length, pd);
       defineClass.invoke(rootClassLoader, "weka.core.JavaGDOffscreenRenderer",
         byteCodeGD, 0, byteCodeGD.length, pd);
+      defineClass.invoke(rootClassLoader, "weka.core.BasicRLogger",
+              byteCodeBasicRLogger, 0, byteCodeBasicRLogger.length, pd);
       defineClass.invoke(rootClassLoader, JRI_NATIVE_LOADER, byteCodeJRINative,
         0, byteCodeJRINative.length, pd);
       defineClass.invoke(rootClassLoader, RSESSION_IMPL, byteCodeRSession, 0,
