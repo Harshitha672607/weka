@@ -168,6 +168,11 @@ public class RuleNode extends AbstractClassifier {
   private boolean m_regressionTree;
 
   /**
+   * Whether to use Kuenzel et al.'s split selection method.
+   */
+  protected boolean m_useKuenzelEtAlSplitSelection = false;
+
+  /**
    * Creates a new <code>RuleNode</code> instance.
    * 
    * @param globalDev the global standard deviation of the class
@@ -270,8 +275,13 @@ public class RuleNode extends AbstractClassifier {
 
     if (!m_isLeaf) {
 
-      bestSplit = new YongSplitInfo(0, m_numInstances - 1, -1);
-      currentSplit = new YongSplitInfo(0, m_numInstances - 1, -1);
+      if (!getKuenzelEtAlSplitSelection()) {
+        bestSplit = new YongSplitInfo(0, m_numInstances - 1, -1);
+        currentSplit = new YongSplitInfo(0, m_numInstances - 1, -1);
+      } else {
+        bestSplit = new RidgeRegressionSplitInfo(0, m_numInstances - 1, -1);
+        currentSplit = new RidgeRegressionSplitInfo(0, m_numInstances - 1, -1);
+      }
 
       // find the best attribute to split on
       for (i = 0; i < m_numAttributes; i++) {
@@ -315,6 +325,7 @@ public class RuleNode extends AbstractClassifier {
         m_left.setRegressionTree(m_regressionTree);
         m_left.setSaveInstances(m_saveInstances);
         m_left.setNumDecimalPlaces(getNumDecimalPlaces());
+        m_left.setKuenzelEtAlSplitSelection(getKuenzelEtAlSplitSelection());
         m_left.buildClassifier(leftSubset);
 
         m_right = new RuleNode(m_globalDeviation, m_globalAbsDeviation, this);
@@ -322,6 +333,7 @@ public class RuleNode extends AbstractClassifier {
         m_right.setRegressionTree(m_regressionTree);
         m_right.setSaveInstances(m_saveInstances);
         m_right.setNumDecimalPlaces(getNumDecimalPlaces());
+        m_right.setKuenzelEtAlSplitSelection(getKuenzelEtAlSplitSelection());
         m_right.buildClassifier(rightSubset);
 
         // now find out what attributes are tested in the left and right
@@ -939,6 +951,24 @@ public class RuleNode extends AbstractClassifier {
   public boolean getRegressionTree() {
 
     return m_regressionTree;
+  }
+
+  /**
+   * Use Kuenzel et al.'s split selection
+   *
+   * @param unpruned true if Kuenzel et al.'s split selection is used
+   */
+  public void setKuenzelEtAlSplitSelection(boolean unpruned) {
+    m_useKuenzelEtAlSplitSelection = unpruned;
+  }
+
+  /**
+   * Get whether Kuenzel et al.'s split selection is used
+   *
+   * @return true if Kuenzel et al.'s split selection is used
+   */
+  public boolean getKuenzelEtAlSplitSelection() {
+    return m_useKuenzelEtAlSplitSelection;
   }
 
   /**

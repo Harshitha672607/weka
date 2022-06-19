@@ -138,6 +138,11 @@ public abstract class M5Base extends AbstractClassifier implements
   protected double m_minNumInstances = 4;
 
   /**
+   * Whether to use Kuenzel et al.'s split selection method.
+   */
+  protected boolean m_useKuenzelEtAlSplitSelection = false;
+
+  /**
    * Constructor
    */
   public M5Base() {
@@ -201,6 +206,9 @@ public abstract class M5Base extends AbstractClassifier implements
     newVector.add(new Option("\tSet minimum number of instances "
       + "per leaf\n\t(default 4)", "M", 1, "-M <minimum number of instances>"));
 
+    newVector.add(new Option("\tUse Kuenzel et al.'s split selection", "kuenzel-et-al-split-selection",
+            0, "-kuenzel-et-al-split-selection"));
+
     newVector.addAll(Collections.list(super.listOptions()));
 
     return newVector.elements();
@@ -233,6 +241,7 @@ public abstract class M5Base extends AbstractClassifier implements
     if (optionString.length() != 0) {
       setMinNumInstances((new Double(optionString)).doubleValue());
     }
+    setKuenzelEtAlSplitSelection(Utils.getFlag("kuenzel-et-al-split-selection", options));
     super.setOptions(options);
   }
 
@@ -258,12 +267,44 @@ public abstract class M5Base extends AbstractClassifier implements
       result.add("-R");
     }
 
+    if (getKuenzelEtAlSplitSelection()) {
+      result.add("-kuenzel-et-al-split-selection");
+    }
+
     result.add("-M");
     result.add("" + getMinNumInstances());
 
     Collections.addAll(result, super.getOptions());
 
     return result.toArray(new String[result.size()]);
+  }
+
+  /**
+   * Returns the tip text for this property
+   *
+   * @return tip text for this property suitable for displaying in the
+   *         explorer/experimenter gui
+   */
+  public String kuenzelEtAlSplitSelectionTipText() {
+    return "Whether Kuenzel et al.'s split selection method is used.";
+  }
+
+  /**
+   * Use Kuenzel et al.'s split selection
+   *
+   * @param unpruned true if Kuenzel et al.'s split selection is used
+   */
+  public void setKuenzelEtAlSplitSelection(boolean unpruned) {
+    m_useKuenzelEtAlSplitSelection = unpruned;
+  }
+
+  /**
+   * Get whether Kuenzel et al.'s split selection is used
+   *
+   * @return true if Kuenzel et al.'s split selection is used
+   */
+  public boolean getKuenzelEtAlSplitSelection() {
+    return m_useKuenzelEtAlSplitSelection;
   }
 
   /**
@@ -479,6 +520,7 @@ public abstract class M5Base extends AbstractClassifier implements
         tempRule.setSaveInstances(false);
         tempRule.setMinNumInstances(m_minNumInstances);
         tempRule.setNumDecimalPlaces(getNumDecimalPlaces());
+        tempRule.setKuenzelEtAlSplitSelection(getKuenzelEtAlSplitSelection());
         tempRule.buildClassifier(tempInst);
         m_ruleSet.add(tempRule);
         // System.err.println("Built rule : "+tempRule.toString());
@@ -497,6 +539,7 @@ public abstract class M5Base extends AbstractClassifier implements
       tempRule.setUnpruned(m_useUnpruned);
       tempRule.setMinNumInstances(m_minNumInstances);
       tempRule.setNumDecimalPlaces(getNumDecimalPlaces());
+      tempRule.setKuenzelEtAlSplitSelection(getKuenzelEtAlSplitSelection());
 
       Instances temp_train;
 

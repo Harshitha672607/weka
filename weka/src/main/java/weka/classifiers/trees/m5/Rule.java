@@ -149,6 +149,11 @@ public class Rule implements Serializable, RevisionHandler {
   private int m_numDecimalPlaces = 4;
 
   /**
+   * Whether to use Kuenzel et al.'s split selection method.
+   */
+  protected boolean m_useKuenzelEtAlSplitSelection = false;
+
+  /**
    * Constructor declaration
    * 
    */
@@ -188,6 +193,7 @@ public class Rule implements Serializable, RevisionHandler {
     m_topOfTree.setRegressionTree(m_regressionTree);
     m_topOfTree.setMinNumInstances(m_minNumInstances);
     m_topOfTree.setNumDecimalPlaces(getNumDecimalPlaces());
+    m_topOfTree.setKuenzelEtAlSplitSelection(getKuenzelEtAlSplitSelection());
     m_topOfTree.buildClassifier(m_instances);
 
     if (!m_useUnpruned) {
@@ -433,6 +439,24 @@ public class Rule implements Serializable, RevisionHandler {
 
     // System.out.println(m_instances);
     return text.toString();
+  }
+
+  /**
+   * Use Kuenzel et al.'s split selection
+   *
+   * @param unpruned true if Kuenzel et al.'s split selection is used
+   */
+  public void setKuenzelEtAlSplitSelection(boolean unpruned) {
+    m_useKuenzelEtAlSplitSelection = unpruned;
+  }
+
+  /**
+   * Get whether Kuenzel et al.'s split selection is used
+   *
+   * @return true if Kuenzel et al.'s split selection is used
+   */
+  public boolean getKuenzelEtAlSplitSelection() {
+    return m_useKuenzelEtAlSplitSelection;
   }
 
   /**
