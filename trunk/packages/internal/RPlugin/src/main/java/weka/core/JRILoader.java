@@ -46,7 +46,7 @@ import static com.sun.jna.platform.win32.WinReg.HKEY_CURRENT_USER;
  * 
  * @author Mark Hall (mhall{[at]}pentaho{[dot]}com)
  * @author Eibe Frank
- * @version $Revision$
+ * @version $Revision: 15966 $
  */
 public class JRILoader {
 
@@ -58,7 +58,7 @@ public class JRILoader {
 
   private static String s_rHome;
 
-  private static boolean s_debug = true;
+  private static boolean s_debug;
 
   /**
    * Get environment variable. Try Java's cache of environment first. If that fails (i.e. value is empty
@@ -91,16 +91,6 @@ public class JRILoader {
 
     if (SetEnvironmentVariables.INSTANCE.setenv(name, value, 0) != 0) {
       System.err.println("Failed to set environment variable " + name + " in process environment");
-      return 1;
-    }
-    try {
-      Map<String, String> env = System.getenv();
-      Field field = env.getClass().getDeclaredField("m");
-      field.setAccessible(true);
-      ((Map<String, String>) field.get(env)).put(name, value);
-      System.err.println(System.getenv(name));
-    } catch (Exception e) {
-      System.err.println("Failed to set environment variable " + name + " in Java cache");
       return 1;
     }
     return 0;

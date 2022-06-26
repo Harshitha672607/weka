@@ -94,7 +94,7 @@ import weka.gui.visualize.VisualizeUtils;
  * evaluating R commands.
  * 
  * @author Mark Hall (mhall{[at]}pentaho{[dot]}com)
- * @version $Revision$
+ * @version $Revision: 15631 $
  */
 public class JavaGDConsolePanel extends JPanel implements JavaGDListener {
 
@@ -107,7 +107,7 @@ public class JavaGDConsolePanel extends JPanel implements JavaGDListener {
    * Implements a logger for status messages only.
    * 
    * @author Mark Hall (mhall{[at]}pentaho{[dot]}com)
-   * @version $Revision$
+   * @version $Revision: 15631 $
    */
   private class StatusOnlyLogger extends JPanel implements Logger {
 
@@ -149,7 +149,7 @@ public class JavaGDConsolePanel extends JPanel implements JavaGDListener {
    * Inner class for displaying a BufferedImage.
    * 
    * @author Mark Hall (mhall{[at]}pentaho{[dot]}com)
-   * @version $Revision$
+   * @version $Revision: 15631 $
    */
   private class ImageDisplayer extends JPanel {
 
@@ -233,7 +233,7 @@ public class JavaGDConsolePanel extends JPanel implements JavaGDListener {
    * is beyond the prompt position
    * 
    * @author Mark Hall (mhall{[at]}pentaho{[dot]}com)
-   * @version $Revision$
+   * @version $Revision: 15631 $
    */
   private class Filter extends DocumentFilter {
     @Override
@@ -441,7 +441,7 @@ public class JavaGDConsolePanel extends JPanel implements JavaGDListener {
     consolePan.setLayout(new BorderLayout());
     JScrollPane consoleScroller = new JScrollPane(m_rConsole);
     consoleScroller.setBorder(BorderFactory.
-      createTitledBorder("R console (requires R >= 3.4.0)"));
+      createTitledBorder("R console (requires R version 4.2.0 or newer on Windows 10 or later; R version 3.4.0 or newer on other platforms)"));
     consolePan.add(consoleScroller, BorderLayout.CENTER);
     // add(consolePan, BorderLayout.SOUTH);
     consolePan.setMinimumSize(new Dimension(810, 100));
@@ -532,7 +532,7 @@ public class JavaGDConsolePanel extends JPanel implements JavaGDListener {
 
                   RSession eng = null;
                   try {
-                    if (lastTyped.matches("(?s).*;( )*q\\(.*") || lastTyped.matches("(?s)( )*q\\(.*")) { System.err.println("HERE");
+                    if (lastTyped.matches("(?s).*;( )*q\\(.*") || lastTyped.matches("(?s)( )*q\\(.*")) {
                       m_rConsole.getDocument().insertString(
                               m_rConsole.getText().length(), "q() is not supported. R "
                                       + "will exit when Weka quits.\n", null);

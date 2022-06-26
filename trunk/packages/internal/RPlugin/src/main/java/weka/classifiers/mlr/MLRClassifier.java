@@ -35,7 +35,7 @@ import java.util.Enumeration;
  * so has to be injected into the root class loader.
  * 
  * @author Mark Hall (mhall{[at]}pentaho{[dot]}com)
- * @version $Revision$
+ * @version $Revision: 15900 $
  */
 public class MLRClassifier extends RandomizableClassifier
   implements OptionHandler, CapabilitiesHandler, BatchPredictor,
@@ -83,117 +83,117 @@ public class MLRClassifier extends RandomizableClassifier
   public static final int R_CLASSIF_GATERSVM = 16; // new in 2.7(?): SwarmSVM, e1071
   public static final int R_CLASSIF_GAUSSPR = 17; // new in 2.9: kernlab
   public static final int R_CLASSIF_GBM = 18;
-  public static final int R_CLASSIF_GEODA = 19; // new: DiscriMiner, geoDA
-  public static final int R_CLASSIF_GLMBOOST = 20;
-  public static final int R_CLASSIF_GLMNET = 21; // new: glmnet, glmnet
-  public static final int R_CLASSIF_H2O_DEEPLEARNING = 22; // new: h2o H20 SERVER NOT STARTING
-  public static final int R_CLASSIF_H2O_GBM = 23; // new: h2o
-  public static final int R_CLASSIF_H2O_GLM = 24; // new: h2o
-  public static final int R_CLASSIF_H2O_RANDOMFOREST = 25; // new: h2o
-  public static final int R_CLASSIF_KKNN = 26;
-  public static final int R_CLASSIF_KNN = 27; // new in 2.4(?): class, knn
-  public static final int R_CLASSIF_KSVM = 28;
-  public static final int R_CLASSIF_LDA = 29;
-  public static final int R_CLASSIF_LIBLINEARL1L2SVC = 30; // new in 2.7(?): LiblineaR
-  public static final int R_CLASSIF_LIBLINEARL1LOGREG = 31; // new in 2.7(?): LiblineaR
-  public static final int R_CLASSIF_LIBLINEARL2L1SVC = 32; // new in 2.7(?): LiblineaR
-  public static final int R_CLASSIF_LIBLINEARL2LOGREG = 33; // new in 2.7(?):LiblineaR
-  public static final int R_CLASSIF_LIBLINEARL2SVC = 34; // new in 2.7(?): LiblineaR
-  public static final int R_CLASSIF_LIBLINEARMULTICLASSSVC = 35; // new in 2.7(?): LiblineaR
-  public static final int R_CLASSIF_LINDA = 36; // new: DiscriMiner, linDA
+  //public static final int R_CLASSIF_GEODA = 19; // new: DiscriMiner, geoDA DiscriMiner no longer on CRAN!
+  public static final int R_CLASSIF_GLMBOOST = 19;
+  public static final int R_CLASSIF_GLMNET = 20; // new: glmnet, glmnet
+  //public static final int R_CLASSIF_H2O_DEEPLEARNING = 21; // new: h2o HBO learners hangs(Java 17?)
+  //public static final int R_CLASSIF_H2O_GBM = 22; // new: h2o
+  //public static final int R_CLASSIF_H2O_GLM = 23; // new: h2o
+  //public static final int R_CLASSIF_H2O_RANDOMFOREST = 24; // new: h2o
+  public static final int R_CLASSIF_KKNN = 21;
+  public static final int R_CLASSIF_KNN = 22; // new in 2.4(?): class, knn
+  public static final int R_CLASSIF_KSVM = 23;
+  public static final int R_CLASSIF_LDA = 24;
+  public static final int R_CLASSIF_LIBLINEARL1L2SVC = 25; // new in 2.7(?): LiblineaR
+  public static final int R_CLASSIF_LIBLINEARL1LOGREG = 26; // new in 2.7(?): LiblineaR
+  public static final int R_CLASSIF_LIBLINEARL2L1SVC = 27; // new in 2.7(?): LiblineaR
+  public static final int R_CLASSIF_LIBLINEARL2LOGREG = 28; // new in 2.7(?):LiblineaR
+  public static final int R_CLASSIF_LIBLINEARL2SVC = 29; // new in 2.7(?): LiblineaR
+  public static final int R_CLASSIF_LIBLINEARMULTICLASSSVC = 30; // new in 2.7(?): LiblineaR
+  //public static final int R_CLASSIF_LINDA = 36; // new: DiscriMiner, linDA DiscriMiner no longer on CRAN!
   // public static final int R_CLASSIF_LIQUIDSVM = 37; not in MLR 2.17.1
-  public static final int R_CLASSIF_LOGREG = 37;
-  public static final int R_CLASSIF_LSSVM = 38;
-  public static final int R_CLASSIF_LVQ1 = 39;
-  public static final int R_CLASSIF_MDA = 40;
-  public static final int R_CLASSIF_MLP = 41; // new in 2.7(?): RSNNS
-  public static final int R_CLASSIF_MULTINOM = 42;
-  public static final int R_CLASSIF_NAIVE_BAYES = 43;
-  public static final int R_CLASSIF_NEURALNET = 44; // new in 2.7(?): neuralnet
-  public static final int R_CLASSIF_NNET = 45;
-  public static final int R_CLASSIF_NNTRAIN = 46; // new in 2.7(?): deepnet
-  public static final int R_CLASSIF_NODEHARVEST = 47; // new in 2.4(?)
-  public static final int R_CLASSIF_PAMR = 48; // new in 2.3: pamr, pamr
-  public static final int R_CLASSIF_PENALIZED = 49; // factored into one scheme in 2.12(?): penalized
-  public static final int R_CLASSIF_PLR = 50; // new: stepPlr, plr
-  public static final int R_CLASSIF_PLSDACARET = 51; // new: caret, plsda
-  public static final int R_CLASSIF_PROBIT = 52; // new in 2.4(?): stats, probit
-  public static final int R_CLASSIF_QDA = 53;
-  public static final int R_CLASSIF_QUADA = 54; // new: DiscriMiner, quaDA
-  public static final int R_CLASSIF_RANDOM_FOREST = 55;
-  public static final int R_CLASSIF_RANDOM_FOREST_SRC = 56; // new in 2.2: randomForestSRC
-  public static final int R_CLASSIF_RANGER = 57; // new in 2.7(?): ranger
-  public static final int R_CLASSIF_RDA = 58;
-  public static final int R_CLASSIF_RFERNS = 59; // new in 2.4(?): rFerns, rFerns
-  public static final int R_CLASSIF_RKNN = 60; // new in 2.7(?): rknn
-  public static final int R_CLASSIF_ROTATIONFOREST = 61; // new in 2.7(?): rotationForest
-  public static final int R_CLASSIF_RPART = 62;
-  public static final int R_CLASSIF_RRF = 63; // new in 2.9: RRF
-  public static final int R_CLASSIF_RRLDA = 64; // new in 2.4(?): rrlda, rrlda
-  public static final int R_CLASSIF_SAEDNN = 65; // new in 2.7(?): deepnet
-  public static final int R_CLASSIF_SDA = 66; // new in 2.2: sda, sda
-  public static final int R_CLASSIF_SPARSELDA = 67; // new in 2.4(?): sparseLDA, MASS, elasticnet, sparseLDA NOTE: result probably not correct
-  public static final int R_CLASSIF_SVM = 68;
-  public static final int R_CLASSIF_XGBOOST = 69; // new in 2.7(?): xgboost
+  public static final int R_CLASSIF_LOGREG = 31;
+  public static final int R_CLASSIF_LSSVM = 32;
+  public static final int R_CLASSIF_LVQ1 = 33;
+  public static final int R_CLASSIF_MDA = 34;
+  public static final int R_CLASSIF_MLP = 35; // new in 2.7(?): RSNNS
+  public static final int R_CLASSIF_MULTINOM = 36;
+  public static final int R_CLASSIF_NAIVE_BAYES = 37;
+  public static final int R_CLASSIF_NEURALNET = 38; // new in 2.7(?): neuralnet
+  public static final int R_CLASSIF_NNET = 39;
+  public static final int R_CLASSIF_NNTRAIN = 40; // new in 2.7(?): deepnet
+  //public static final int R_CLASSIF_NODEHARVEST = 45; // new in 2.4(?)  no longer on CRAN
+  public static final int R_CLASSIF_PAMR = 41; // new in 2.3: pamr, pamr
+  public static final int R_CLASSIF_PENALIZED = 42; // factored into one scheme in 2.12(?): penalized
+  public static final int R_CLASSIF_PLR = 43; // new: stepPlr, plr
+  public static final int R_CLASSIF_PLSDACARET = 44; // new: caret, plsda
+  public static final int R_CLASSIF_PROBIT = 45; // new in 2.4(?): stats, probit
+  public static final int R_CLASSIF_QDA = 46;
+  //public static final int R_CLASSIF_QUADA = 52; // new: DiscriMiner, quaDA DiscriMiner no longer on CRAN!
+  public static final int R_CLASSIF_RANDOM_FOREST = 47;
+  public static final int R_CLASSIF_RANDOM_FOREST_SRC = 48; // new in 2.2: randomForestSRC
+  public static final int R_CLASSIF_RANGER = 49; // new in 2.7(?): ranger
+  public static final int R_CLASSIF_RDA = 50;
+  public static final int R_CLASSIF_RFERNS = 51; // new in 2.4(?): rFerns, rFerns
+  //public static final int R_CLASSIF_RKNN = 57; // new in 2.7(?): rknn no longer on CRAN!
+  public static final int R_CLASSIF_ROTATIONFOREST = 52; // new in 2.7(?): rotationForest
+  public static final int R_CLASSIF_RPART = 53;
+  public static final int R_CLASSIF_RRF = 54; // new in 2.9: RRF
+  //public static final int R_CLASSIF_RRLDA = 61; // new in 2.4(?): rrlda, rrlda rrlda no longer on CRAN!
+  public static final int R_CLASSIF_SAEDNN = 55; // new in 2.7(?): deepnet
+  public static final int R_CLASSIF_SDA = 56; // new in 2.2: sda, sda
+  public static final int R_CLASSIF_SPARSELDA = 57; // new in 2.4(?): sparseLDA, MASS, elasticnet, sparseLDA NOTE: result probably not correct
+  public static final int R_CLASSIF_SVM = 58;
+  public static final int R_CLASSIF_XGBOOST = 59; // new in 2.7(?): xgboost
 
   // Regression
-  public static final int R_REGR_BCART = 70; // new in 2.4(?): tgp, bcart
-  public static final int R_REGR_BGP = 71; // new in 2.4(?): tgp, bgp
-  public static final int R_REGR_BGPLLM = 72; // new in 2.4(?): tgp, bgpllm
-  public static final int R_REGR_BLM = 73; // new in 2.4(?): tgp, blm
-  public static final int R_REGR_BRNN = 74; // new in 2.4(?): brnn, brnn
-  public static final int R_REGR_BST = 75; // new in 2.4(?): bst, bst
-  public static final int R_REGR_BTGP = 76; // new in 2.4(?): tgp, btgp
-  public static final int R_REGR_BTGPLLM = 77; // new in 2.4(?): tgp, btgpllm
-  public static final int R_REGR_BTLM = 78; // new in 2.4(?): tgp, btlm
-  public static final int R_REGR_CFOREST = 79; // new: party, cforest
-  public static final int R_REGR_CRS = 80; // new: crs, crs
-  public static final int R_REGR_CTREE = 81; // new in 2.2: party, ctree
-  public static final int R_REGR_CUBIST = 82; // new in 2.4(?): Cubist, cubist
-  public static final int R_REGR_CVGLMNET = 83; // new in 2.11(?): glmnet
-  public static final int R_REGR_EARTH = 84;
-  public static final int R_REGR_EVTREE = 85; // new in 2.11(?): evtree
+  public static final int R_REGR_BCART = 60; // new in 2.4(?): tgp, bcart
+  public static final int R_REGR_BGP = 61; // new in 2.4(?): tgp, bgp
+  public static final int R_REGR_BGPLLM = 62; // new in 2.4(?): tgp, bgpllm
+  public static final int R_REGR_BLM = 63; // new in 2.4(?): tgp, blm
+  public static final int R_REGR_BRNN = 64; // new in 2.4(?): brnn, brnn
+  public static final int R_REGR_BST = 65; // new in 2.4(?): bst, bst
+  public static final int R_REGR_BTGP = 66; // new in 2.4(?): tgp, btgp
+  public static final int R_REGR_BTGPLLM = 67; // new in 2.4(?): tgp, btgpllm
+  public static final int R_REGR_BTLM = 68; // new in 2.4(?): tgp, btlm
+  public static final int R_REGR_CFOREST = 69; // new: party, cforest
+  public static final int R_REGR_CRS = 70; // new: crs, crs
+  public static final int R_REGR_CTREE = 71; // new in 2.2: party, ctree
+  public static final int R_REGR_CUBIST = 72; // new in 2.4(?): Cubist, cubist
+  public static final int R_REGR_CVGLMNET = 73; // new in 2.11(?): glmnet
+  public static final int R_REGR_EARTH = 74;
+  public static final int R_REGR_EVTREE = 75; // new in 2.11(?): evtree
   // public static final int R_REGR_FDBOOST = 87; // new in 2.12(?): FDboost,mboost FOR FUNCTIONAL DATA ONLY?
-  public static final int R_REGR_FEATURELESS = 86; // new in 2.11(?): mlr
-  public static final int R_REGR_FNN = 87;
-  public static final int R_REGR_FRBS = 88; // new in 2.4(?): frbs, frbs
-  public static final int R_REGR_GAMBOOST = 89; // new in 2.11(?): mboost
-  public static final int R_REGR_GAUSSPR = 90; // new in 2.9: kernlab
-  public static final int R_REGR_GBM = 91;
-  public static final int R_REGR_GLM = 92; // new in 2.9(?): stats
-  public static final int R_REGR_GLMBOOST = 93; // new in 2.7(?): mboost
-  public static final int R_REGR_GLMNET = 94; // new: glmnet, glmnet
-  public static final int R_REGR_GPFIT = 95; // new in 2.9: GPfit
-  public static final int R_REGR_H2O_DEEPLEARNING = 96; // new: h2o
-  public static final int R_REGR_H2O_GBM = 97; // new: h2o
-  public static final int R_REGR_H2O_GLM = 98; // new: h2o
-  public static final int R_REGR_H2O_RANDOMFOREST = 99; // new: h2o
-  public static final int R_REGR_KKNN = 100;
-  public static final int R_REGR_KM = 101;
-  public static final int R_REGR_KSVM = 102;
-  public static final int R_REGR_LAGP = 103; // new in 2.7(?): laGP
-  public static final int R_REGR_LIBLINEARL2L1SVR = 104; // new in 2.7(?): LiblineaR
-  public static final int R_REGR_LIBLINEARL2L2SVR = 105; // new in 2.7(?): LiblineaR
+  public static final int R_REGR_FEATURELESS = 76; // new in 2.11(?): mlr
+  public static final int R_REGR_FNN = 77;
+  public static final int R_REGR_FRBS = 78; // new in 2.4(?): frbs, frbs
+  public static final int R_REGR_GAMBOOST = 79; // new in 2.11(?): mboost
+  public static final int R_REGR_GAUSSPR = 80; // new in 2.9: kernlab
+  public static final int R_REGR_GBM = 81;
+  public static final int R_REGR_GLM = 82; // new in 2.9(?): stats
+  public static final int R_REGR_GLMBOOST = 83; // new in 2.7(?): mboost
+  public static final int R_REGR_GLMNET = 84; // new: glmnet, glmnet
+  public static final int R_REGR_GPFIT = 85; // new in 2.9: GPfit
+  //public static final int R_REGR_H2O_DEEPLEARNING = 92; // new: h2o HBO learners hangs(Java 17?)
+  //public static final int R_REGR_H2O_GBM = 93; // new: h2o
+  //public static final int R_REGR_H2O_GLM = 94; // new: h2o
+  //public static final int R_REGR_H2O_RANDOMFOREST = 95; // new: h2o
+  public static final int R_REGR_KKNN = 86;
+  public static final int R_REGR_KM = 87;
+  public static final int R_REGR_KSVM = 88;
+  public static final int R_REGR_LAGP = 89; // new in 2.7(?): laGP
+  public static final int R_REGR_LIBLINEARL2L1SVR = 90; // new in 2.7(?): LiblineaR
+  public static final int R_REGR_LIBLINEARL2L2SVR = 91; // new in 2.7(?): LiblineaR
   // public static final int R_REGR_LIQUIDSVM = 108; not in MLR 2.17.1
-  public static final int R_REGR_LM = 106;
-  public static final int R_REGR_MARS = 107;
-  public static final int R_REGR_MOB = 108; // new: party, mob
-  public static final int R_REGR_NNET = 109;
-  public static final int R_REGR_NODEHARVEST = 110; // new in 2.4(?): nodeHarvest
-  public static final int R_REGR_PCR = 111; // new: pls, pcr
-  public static final int R_REGR_PENALIZED = 112; // merged into one in 2.12(?): penalized
-  public static final int R_REGR_PLSR = 113; // new in 2.2: pls, pls
-  public static final int R_REGR_RANDOM_FOREST = 114;
-  public static final int R_REGR_RANDOM_FOREST_SRC = 115; // new in 2.2: randomForestSRC
-  public static final int R_REGR_RANGER = 116; // new in 2.7(?): ranger
-  public static final int R_REGR_RKNN = 117; // new in 2.7(?): rknn
-  public static final int R_REGR_RPART = 118;
-  public static final int R_REGR_RRF = 119; // new in 2.9: RRF
-  public static final int R_REGR_RSM = 120;
-  public static final int R_REGR_RVM = 121;
+  public static final int R_REGR_LM = 92;
+  public static final int R_REGR_MARS = 93;
+  public static final int R_REGR_MOB = 94; // new: party, mob
+  public static final int R_REGR_NNET = 95;
+  //public static final int R_REGR_NODEHARVEST = 106; // new in 2.4(?): nodeHarvest  no longer on CRAN
+  public static final int R_REGR_PCR = 96; // new: pls, pcr
+  public static final int R_REGR_PENALIZED = 97; // merged into one in 2.12(?): penalized
+  public static final int R_REGR_PLSR = 98; // new in 2.2: pls, pls
+  public static final int R_REGR_RANDOM_FOREST = 99;
+  public static final int R_REGR_RANDOM_FOREST_SRC = 100; // new in 2.2: randomForestSRC
+  public static final int R_REGR_RANGER = 101; // new in 2.7(?): ranger
+  //public static final int R_REGR_RKNN = 113; // new in 2.7(?): rknn no longer on CRAN!
+  public static final int R_REGR_RPART = 102;
+  public static final int R_REGR_RRF = 103; // new in 2.9: RRF
+  public static final int R_REGR_RSM = 104;
+  public static final int R_REGR_RVM = 105;
   //public static final int R_REGR_SLIM = 125; // new in 2.4(?): flare, slim, not in MLR 2.17.1
-  public static final int R_REGR_SVM = 122; // new: e1071, svm
-  public static final int R_REGR_XGBOOST = 123; // new in 2.7(?): xgboost
+  public static final int R_REGR_SVM = 106; // new: e1071, svm
+  public static final int R_REGR_XGBOOST = 107; // new in 2.7(?): xgboost
 
   /** Tags for the various types of learner */
   public static final Tag[] TAGS_LEARNER =
@@ -216,13 +216,13 @@ public class MLRClassifier extends RandomizableClassifier
                   new Tag(R_CLASSIF_GATERSVM, "c.SwarmSVM,e1071", "classif.gaterSVM", false),
                   new Tag(R_CLASSIF_GAUSSPR, "a.kernlab", "classif.gausspr", false),
                   new Tag(R_CLASSIF_GBM, "a.gbm", "classif.gbm", false),
-                  new Tag(R_CLASSIF_GEODA, "a.DiscriMiner", "classif.geoDA", false),
+                  //new Tag(R_CLASSIF_GEODA, "a.DiscriMiner", "classif.geoDA", false),
                   new Tag(R_CLASSIF_GLMBOOST, "c.mboost", "classif.glmboost", false),
                   new Tag(R_CLASSIF_GLMNET, "b.glmnet", "classif.glmnet", false),
-                  new Tag(R_CLASSIF_H2O_DEEPLEARNING, "a.h2o", "classif.h2o.deeplearning", false),
+                  /*new Tag(R_CLASSIF_H2O_DEEPLEARNING, "a.h2o", "classif.h2o.deeplearning", false),
                   new Tag(R_CLASSIF_H2O_GBM, "b.h2o", "classif.h2o.gbm", false),
                   new Tag(R_CLASSIF_H2O_GLM, "c.h2o", "classif.h2o.glm", false),
-                  new Tag(R_CLASSIF_H2O_RANDOMFOREST, "d.h2o", "classif.h2o.randomForest", false),
+                  new Tag(R_CLASSIF_H2O_RANDOMFOREST, "d.h2o", "classif.h2o.randomForest", false),*/
                   new Tag(R_CLASSIF_KKNN, "a.kknn", "classif.kknn", false),
                   new Tag(R_CLASSIF_KNN, "a.class", "classif.knn", false),
                   new Tag(R_CLASSIF_KSVM, "b.kernlab", "classif.ksvm", false),
@@ -233,7 +233,7 @@ public class MLRClassifier extends RandomizableClassifier
                   new Tag(R_CLASSIF_LIBLINEARL2LOGREG, "d.LiblineaR", "classif.LiblineaRL2LogReg", false),
                   new Tag(R_CLASSIF_LIBLINEARL2SVC, "e.LiblineaR", "classif.LiblineaRL2SVC", false),
                   new Tag(R_CLASSIF_LIBLINEARMULTICLASSSVC, "f.LiblineaR", "classif.LiblineaRMultiClassSVC", false),
-                  new Tag(R_CLASSIF_LINDA, "b.DiscriMiner", "classif.linDA", false),
+                  //new Tag(R_CLASSIF_LINDA, "b.DiscriMiner", "classif.linDA", false),
                   new Tag(R_CLASSIF_LOGREG, "", "classif.logreg", false),
                   new Tag(R_CLASSIF_LSSVM, "c.kernlab", "classif.lssvm", false),
                   new Tag(R_CLASSIF_LVQ1, "b.class", "classif.lvq1", false),
@@ -244,24 +244,24 @@ public class MLRClassifier extends RandomizableClassifier
                   new Tag(R_CLASSIF_NEURALNET, "neuralnet", "classif.neuralnet", false),
                   new Tag(R_CLASSIF_NNET, "c.nnet", "classif.nnet", false),
                   new Tag(R_CLASSIF_NNTRAIN, "b.deepnet", "classif.nnTrain", false),
-                  new Tag(R_CLASSIF_NODEHARVEST, "a.nodeHarvest", "classif.nodeHarvest", false),
+                  //new Tag(R_CLASSIF_NODEHARVEST, "a.nodeHarvest", "classif.nodeHarvest", false),
                   new Tag(R_CLASSIF_PAMR, "pamr", "classif.pamr", false),
                   new Tag(R_CLASSIF_PENALIZED, "a.penalized", "classif.penalized", false),
                   new Tag(R_CLASSIF_PLR, "stepPlr", "classif.plr", false),
                   new Tag(R_CLASSIF_PLSDACARET, "caret,pls", "classif.plsdaCaret", false),
                   new Tag(R_CLASSIF_PROBIT, "", "classif.probit", false),
                   new Tag(R_CLASSIF_QDA, "b.MASS", "classif.qda", false),
-                  new Tag(R_CLASSIF_QUADA, "d.DiscriMiner", "classif.quaDA", false),
+                  //new Tag(R_CLASSIF_QUADA, "d.DiscriMiner", "classif.quaDA", false),
                   new Tag(R_CLASSIF_RANDOM_FOREST, "a.randomForest", "classif.randomForest", false),
                   new Tag(R_CLASSIF_RANDOM_FOREST_SRC, "a.randomForestSRC", "classif.randomForestSRC", false),
                   new Tag(R_CLASSIF_RANGER, "a.ranger", "classif.ranger", false),
                   new Tag(R_CLASSIF_RDA, "b.klaR", "classif.rda", false),
                   new Tag(R_CLASSIF_RFERNS, "rFerns", "classif.rFerns", false),
-                  new Tag(R_CLASSIF_RKNN, "a.rknn", "classif.rknn", false),
+                  //new Tag(R_CLASSIF_RKNN, "a.rknn", "classif.rknn", false),
                   new Tag(R_CLASSIF_ROTATIONFOREST, "rotationForest", "classif.rotationForest", false),
                   new Tag(R_CLASSIF_RPART, "a.rpart", "classif.rpart", false),
                   new Tag(R_CLASSIF_RRF, "a.RRF", "classif.RRF", false),
-                  new Tag(R_CLASSIF_RRLDA, "rrlda", "classif.rrlda", false),
+                  //new Tag(R_CLASSIF_RRLDA, "rrlda", "classif.rrlda", false),
                   new Tag(R_CLASSIF_SAEDNN, "c.deepnet", "classif.saeDNN", false),
                   new Tag(R_CLASSIF_SDA, "sda", "classif.sda", false),
                   new Tag(R_CLASSIF_SPARSELDA, "sparseLDA, MASS, elasticnet", "classif.sparseLDA", false),
@@ -294,10 +294,10 @@ public class MLRClassifier extends RandomizableClassifier
                   new Tag(R_REGR_GLMBOOST, "f.mboost", "regr.glmboost", false),
                   new Tag(R_REGR_GLMNET, "d.glmnet", "regr.glmnet", false),
                   new Tag(R_REGR_GPFIT, "GPfit", "regr.GPfit", false),
-                  new Tag(R_REGR_H2O_DEEPLEARNING, "e.h2o", "regr.h2o.deeplearning", false),
+                  /*new Tag(R_REGR_H2O_DEEPLEARNING, "e.h2o", "regr.h2o.deeplearning", false),
                   new Tag(R_REGR_H2O_GBM, "f.h2o", "regr.h2o.gbm", false),
                   new Tag(R_REGR_H2O_GLM, "g.h2o", "regr.h2o.glm", false),
-                  new Tag(R_REGR_H2O_RANDOMFOREST, "h.h2o", "regr.h2o.randomForest", false),
+                  new Tag(R_REGR_H2O_RANDOMFOREST, "h.h2o", "regr.h2o.randomForest", false),*/
                   new Tag(R_REGR_KKNN, "b.kknn", "regr.kknn", false),
                   new Tag(R_REGR_KM, "DiceKriging", "regr.km", false),
                   new Tag(R_REGR_KSVM, "e.kernlab", "regr.ksvm", false),
@@ -308,14 +308,14 @@ public class MLRClassifier extends RandomizableClassifier
                   new Tag(R_REGR_MARS, "b.mda", "regr.mars", false),
                   new Tag(R_REGR_MOB, "g.party", "regr.mob", false),
                   new Tag(R_REGR_NNET, "e.nnet", "regr.nnet", false),
-                  new Tag(R_REGR_NODEHARVEST, "b.nodeHarvest", "regr.nodeHarvest", false),
+                  //new Tag(R_REGR_NODEHARVEST, "b.nodeHarvest", "regr.nodeHarvest", false),
                   new Tag(R_REGR_PCR, "a.pls", "regr.pcr", false),
                   new Tag(R_REGR_PENALIZED, "b.penalized", "regr.penalized", false),
                   new Tag(R_REGR_PLSR, "b.pls", "regr.plsr", false),
                   new Tag(R_REGR_RANDOM_FOREST, "b.randomForest", "regr.randomForest", false),
                   new Tag(R_REGR_RANDOM_FOREST_SRC, "c.randomForestSRC", "regr.randomForestSRC", false),
                   new Tag(R_REGR_RANGER, "b.ranger", "regr.ranger", false),
-                  new Tag(R_REGR_RKNN, "b.rknn", "regr.rknn", false),
+                  //new Tag(R_REGR_RKNN, "b.rknn", "regr.rknn", false),
                   new Tag(R_REGR_RPART, "b.rpart", "regr.rpart", false),
                   new Tag(R_REGR_RRF, "b.RRF", "regr.RRF", false),
                   new Tag(R_REGR_RSM, "a.rsm", "regr.rsm", false),
@@ -344,7 +344,7 @@ public class MLRClassifier extends RandomizableClassifier
    */
   public String globalInfo() {
     return "A classifier that wraps the MLR package for R. It enables the use of many classifiers and regression methods in R. "
-            + "This classifier is currently set up to work with version 2.17.1 of the MLR package. Please update the MLR package manually "
+            + "This classifier is currently set up to work with version 2.17.1 or later of the MLR package. Please update the MLR package manually "
             + "in R if you have an old version of MLR installed in R, using the command install.packages(\"mlr\"). "
             + "The classifier attempts to automatically install the MLR package in R if it is not already installed. When a classifier/regressor for R "
             + "is selected for the first time, and the corresponding R package for that classifier/regressor has not already been installed "
@@ -983,7 +983,7 @@ public class MLRClassifier extends RandomizableClassifier
    */
   @Override
   public String getRevision() {
-    return RevisionUtils.extract("$Revision$");
+    return RevisionUtils.extract("$Revision: 15900 $");
   }
 
   /**
