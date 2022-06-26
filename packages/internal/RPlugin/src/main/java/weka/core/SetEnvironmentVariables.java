@@ -31,57 +31,62 @@ import com.sun.jna.Native;
  */
 public class SetEnvironmentVariables {
 
-  public static LibCWrapper INSTANCE;
-    
-  private static Object library;
+    public static LibCWrapper INSTANCE;
 
-  static {
-      if (System.getProperty("os.name").contains("Windows")) {
-	  library = Native.loadLibrary("msvcrt", Msvcrt.class);
-      } else {
-	  library = Native.loadLibrary("c", LibC.class);
-      }
-      INSTANCE = new LibCWrapper();
-  }
-  
-  interface Msvcrt extends Library {
-    public int _putenv(String name);
-    public String getenv(String name);
-  }
+    private static Object library;
 
-  interface LibC extends Library {
-    public int setenv(String name, String value, int overwrite);
-    public String getenv(String name);
-    public int unsetenv(String name);
-  }
+    static {
+        if (System.getProperty("os.name").contains("Windows")) {
+            try {
+                // Windows 10 or later should have this and R 4.2 or later for Windows uses UCRT!
+                library = Native.loadLibrary("ucrtbase", Msvcrt.class);
+            } catch (Throwable t) {
+                library = Native.loadLibrary("msvcrt", Msvcrt.class);
+            }
+        } else {
+            library = Native.loadLibrary("c", LibC.class);
+        }
+        INSTANCE = new LibCWrapper();
+    }
 
-  public static class LibCWrapper {
-      
-      public int setenv(String name, String value, int overwrite) {
-	  if (library instanceof LibC) {
-	      return ((LibC)library).setenv(name, value, overwrite);
-	  }
-	  else {
-	      return ((Msvcrt)library)._putenv(name + "=" + value);
-	  }
-      }
-      
-      public String getenv(String name) {
-	  if (library instanceof LibC) {
-	      return ((LibC)library).getenv(name);
-	  }
-	  else {
-	      return ((Msvcrt)library).getenv(name);
-	  }
-      }
-      
-      public int unsetenv(String name) {
-	  if (library instanceof LibC) {
-	      return ((LibC)library).unsetenv(name);
-	  }
-	  else {
-	      return ((Msvcrt)library)._putenv(name + "=");
-	  }
-      }
-  }
+    interface Msvcrt extends Library { // These methods are the same in UCRT
+        public int _putenv(String name);
+
+        public String getenv(String name);
+    }
+
+    interface LibC extends Library {
+        public int setenv(String name, String value, int overwrite);
+
+        public String getenv(String name);
+
+        public int unsetenv(String name);
+    }
+
+    public static class LibCWrapper {
+
+        public int setenv(String name, String value, int overwrite) {
+            if (library instanceof LibC) {
+                return ((LibC) library).setenv(name, value, overwrite);
+            } else {
+                return ((Msvcrt) library)._putenv(name + "=" + value);
+            }
+        }
+
+        public String getenv(String name) {
+            if (library instanceof LibC) {
+                return ((LibC) library).getenv(name);
+            } else {
+                return ((Msvcrt) library).getenv(name);
+            }
+        }
+
+        public int unsetenv(String name) {
+            if (library instanceof LibC) {
+                return ((LibC) library).unsetenv(name);
+            } else {
+                return ((Msvcrt) library)._putenv(name + "=");
+            }
+        }
+    }
 }

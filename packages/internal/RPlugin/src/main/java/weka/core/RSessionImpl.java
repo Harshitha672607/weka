@@ -90,7 +90,7 @@ public class RSessionImpl implements RSessionAPI, REngineCallbacks,
   /** The CWD when an R session is acquired. We reset the CWD to this when the R session is dropped. */
   private static String s_CWD;
 
-  private static boolean s_debug = true;
+  private static boolean s_debug;
 
   /**
    * Create a new REngine instance to use (if necessary)
@@ -481,13 +481,11 @@ public class RSessionImpl implements RSessionAPI, REngineCallbacks,
     System.err.println(text);
     if (!GraphicsEnvironment.isHeadless() && System.getProperty("weka.started.via.GUIChooser").equals("true")) {
         frame = new javax.swing.JFrame("RPlugin Notification");
-        javax.swing.JPanel panel = new javax.swing.JPanel();
+        frame.setLayout(new java.awt.FlowLayout());
         javax.swing.JLabel label = new javax.swing.JLabel(text);
-        panel.add(label);
-        frame.add(panel);
-        frame.setPreferredSize(new java.awt.Dimension(800, 50));
-        frame.setLocationRelativeTo(null);
+        frame.add(label);
         frame.pack();
+        frame.setLocationRelativeTo(null);
         frame.setVisible(true);
     }
 

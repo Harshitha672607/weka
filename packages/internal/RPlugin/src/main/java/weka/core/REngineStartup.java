@@ -39,7 +39,7 @@ public class REngineStartup implements Callable<REngine> {
   public REngine call() {
     try {
       return REngine.engineForClass("org.rosuda.REngine.JRI.JRIEngine",
-              new String[]{"--slave"}, s_sessionSingleton, false);
+              new String[]{"--vanilla", "--no-echo"}, s_sessionSingleton, false);
     } catch (Exception ex) {
      return null;
     }
