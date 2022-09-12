@@ -242,6 +242,11 @@ public class ScikitLearnClassifier extends AbstractClassifier
     SVR("svm", false, true, false, false,
       "\tC=1.0, cache_size=200, coef0=0.0, degree=3, epsilon=0.1, gamma=0.0,\n"
         + "\tkernel='rbf', max_iter=-1, shrinking=True, tol=0.001, verbose=False"),
+    LinearSVR("svm", false, true, false, false,
+      "\tC=1.0, dual=True, fit_intercept=True,\n"
+        + "\tintercept_scaling=1, loss='epsilon_insensitive', max_iter=1000,\n"
+        + "\trandom_state=None, tol=0.0001,\n"
+        + "\tverbose=0"),
     NuSVR("svm", false, true, false, false,
       "\tC=1.0, cache_size=200, coef0=0.0, degree=3, gamma=0.0, kernel='rbf',\n"
         + "\tmax_iter=-1, nu=0.5, shrinking=True, tol=0.001, verbose=False"),
