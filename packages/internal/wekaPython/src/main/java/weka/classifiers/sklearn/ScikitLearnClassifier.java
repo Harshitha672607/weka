@@ -204,11 +204,14 @@ public class ScikitLearnClassifier extends AbstractClassifier
       "\tcopy_X=True, fit_intercept=True, max_iter=300,\n"
         + "\tmax_subpopulation=10000, n_jobs=1, n_subsamples=None,\n"
         + "\trandom_state=None, tol=0.001, verbose=False"),
-    GaussianProcess("gaussian_process", false, true, false, false,
-      "\tregr='constant', corr='squared_exponential',\n"
-        + "\tbeta0=None, storage_mode='full', verbose=False, theta0=0.1,\n "
-        + "\tthetaL=None, thetaU=None, optimizer='fmin_cobyla', random_start=1,\n "
-        + "\tnormalize=True, nugget=2.2204460492503131e-15, random_state=None"),
+    GaussianProcessRegressor("gaussian_process", false, true, false, false,
+      "\tkernel=None, alpha=1e-10,\n"
+        + "\toptimizer='fmin_l_bfgs_b', n_restarts_optimizer=0, normalize_y=False,\n "
+        + "\trandom_start=1,\n "
+        + "\tnormalize=False, random_state=None"),
+    GaussianProcessClassifier("gaussian_process", true, false, true, false,
+      "\tkernel=None, optimizer='fmin_l_bfgs_b', n_restarts_optimizer=0, normalize_y=False,\n "
+        + "\trandom_start=1, normalize=False, max_iter_predict=100, multi_class='one_vs_rest', random_state=None"),
     KernelRidge("kernel_ridge", false, true, false, false,
       "\talpha=1, coef0=1, degree=3, gamma=None, kernel='linear',\n"
         + "\tkernel_params=None"),
@@ -239,6 +242,11 @@ public class ScikitLearnClassifier extends AbstractClassifier
     SVR("svm", false, true, false, false,
       "\tC=1.0, cache_size=200, coef0=0.0, degree=3, epsilon=0.1, gamma=0.0,\n"
         + "\tkernel='rbf', max_iter=-1, shrinking=True, tol=0.001, verbose=False"),
+    LinearSVR("svm", false, true, false, false,
+      "\tC=1.0, dual=True, fit_intercept=True,\n"
+        + "\tintercept_scaling=1, loss='epsilon_insensitive', max_iter=1000,\n"
+        + "\trandom_state=None, tol=0.0001,\n"
+        + "\tverbose=0"),
     NuSVR("svm", false, true, false, false,
       "\tC=1.0, cache_size=200, coef0=0.0, degree=3, gamma=0.0, kernel='rbf',\n"
         + "\tmax_iter=-1, nu=0.5, shrinking=True, tol=0.001, verbose=False"),
@@ -268,6 +276,18 @@ public class ScikitLearnClassifier extends AbstractClassifier
         + "\tmax_leaf_nodes=None, min_samples_leaf=1, min_samples_split=2,\n"
         + "\tmin_weight_fraction_leaf=0.0, random_state=None,\n"
         + "\tsplitter='random'"),
+    ExtraTreesClassifier("ensemble", true, false, true, false,
+      "\tn_estimators=100, criterion='gini', max_depth=None,\n"
+        + "\tmin_samples_split=2, min_samples_leaf=1, min_weight_fraction_leaf=0.0,\n"
+        + "\tmax_features='auto', max_leaf_nodes=None, min_impurity_decrease=0.0,\n"
+        + "\tbootstrap=False, oob_score=False, n_jobs=None,\n"
+        + "\trandom_state=None, verbose=0, warm_start=False, class_weight=None,\n"),
+    ExtraTreesRegressor("ensemble", false, true, false, false,
+      "\tn_estimators=100, criterion='mse', max_depth=None,\n"
+        + "\tmin_samples_split=2, min_samples_leaf=1, min_weight_fraction_leaf=0.0,\n"
+        + "\tmax_features='auto', max_leaf_nodes=None, min_impurity_decrease=0.0,\n"
+        + "\tbootstrap=False, oob_score=False, n_jobs=None,\n"
+        + "\trandom_state=None, verbose=0, warm_start=False, class_weight=None,\n"),
     GradientBoostingClassifier("ensemble", true, false, true, false,
       "\tinit=None, learning_rate=0.1, loss='deviance',\n"
         + "\tmax_depth=3, max_features=None, max_leaf_nodes=None,\n"
@@ -1107,6 +1127,9 @@ public class ScikitLearnClassifier extends AbstractClassifier
         if (learnerMethod.equalsIgnoreCase("LDA")) {
           learnerMethod = "LinearDiscriminantAnalysis";
           learnerModule = "discriminant_analysis";
+        } else if (learnerMethod.equalsIgnoreCase("QDA")) {
+          learnerMethod = "QuadraticDiscriminantAnalysis";
+          learnerModule = "discriminant_analysis";
         }
       }
       if (m_learner == Learner.XGBClassifier
@@ -1235,6 +1258,9 @@ public class ScikitLearnClassifier extends AbstractClassifier
       if (m_scikitVersion > 0.18) {
         if (learnerMethod.equalsIgnoreCase("LDA")) {
           learnerMethod = "LinearDiscriminantAnalysis";
+          learnerModule = "discriminant_analysis";
+        } else if (learnerMethod.equalsIgnoreCase("QDA")) {
+          learnerMethod = "QuadraticDiscriminantAnalysis";
           learnerModule = "discriminant_analysis";
         }
       }
