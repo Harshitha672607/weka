@@ -5,7 +5,7 @@
 
   <groupId>nz.ac.waikato.cms.weka</groupId>
   <artifactId>wekaPython</artifactId>
-  <version>1.0.18</version>
+  <version>1.0.19-SNAPSHOT</version>
   <packaging>jar</packaging>
 
   <name>wekaPython</name>
@@ -55,7 +55,7 @@ Integration with CPython for Weka. Python version 2.7.x or higher is required. A
 <scm>
   <connection>scm:git:https://git.cms.waikato.ac.nz/weka/weka.git</connection>
   <developerConnection>scm:git:https://git.cms.waikato.ac.nz/weka/weka.git</developerConnection>
-  <tag>wekaPython-1.0.18</tag>
+  <tag>HEAD</tag>
   </scm>
 
   <profiles>
