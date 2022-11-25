@@ -80,6 +80,7 @@
          <include name="**/*.kf"/>
          <include name="**/*.properties"/>
          <include name="**/*.default"/>
+	 <include name="**/*.py"/>
        </fileset>
     </copy>
   </target>

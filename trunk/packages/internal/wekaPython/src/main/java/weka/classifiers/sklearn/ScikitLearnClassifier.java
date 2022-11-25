@@ -624,11 +624,10 @@ public class ScikitLearnClassifier extends AbstractClassifier
         }
       } else {
         try {
-          System.err.println(
-            "The python environment is either not available or " + "is not configured correctly:\n\n"
-              + getPythonEnvCheckResults());
+          String pyCheckResults = getPythonEnvCheckResults();
+          throw new RuntimeException(String.format("The python environment is either not available or is not configured correctly:\n\n%s", pyCheckResults));
         } catch (WekaException e) {
-          e.printStackTrace();
+          throw new RuntimeException("The python environment is either not available or is not configured correctly", e);
         }
       }
     } else {
