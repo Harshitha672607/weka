@@ -53,8 +53,8 @@ Integration with CPython for Weka. Python version 2.7.x or higher is required. A
     <url>https://svn.cms.waikato.ac.nz/svn/weka/trunk/packages/internal/wekaPython</url>
     </scm> -->
 <scm>
-  <connection>scm:git:ssh://git@git.cms.waikato.ac.nz:weka</connection>
-  <developerConnection>scm:git:ssh://git@git.cms.waikato.ac.nz:weka</developerConnection>
+  <connection>scm:git:https://git.cms.waikato.ac.nz/weka/weka.git</connection>
+  <developerConnection>scm:git:https://git.cms.waikato.ac.nz/weka/weka.git</developerConnection>
 </scm>
 
   <profiles>
