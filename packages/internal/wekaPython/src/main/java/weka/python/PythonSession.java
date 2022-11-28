@@ -54,6 +54,12 @@ public class PythonSession {
     DataFrame, Image, String, Unknown;
   }
 
+  /** Path to the resource scripts */
+  private static String s_resourceScriptLocation =
+    WekaPackageManager.PACKAGES_DIR.getAbsolutePath()
+      + File.separator + "wekaPython" + File.separator + "resources"
+      + File.separator + "py" + File.separator;
+
   /** The session singleton (for backward compatibility) */
   private static PythonSession s_sessionSingleton;
 
@@ -105,6 +111,15 @@ public class PythonSession {
 
   /** Logger to use (if any) */
   protected Logger m_log;
+
+  /**
+   * Set the path from which to obtain the server and check scripts from
+   *
+   * @param scriptPath the path to use when running the server and check scripts
+   */
+  public static synchronized void setResourceScriptLocation(String scriptPath) {
+    s_resourceScriptLocation = scriptPath;
+  }
 
   /**
    * Acquire the default session for the requester
@@ -245,9 +260,7 @@ public class PythonSession {
         m_pythonServers.put(m_sessionKey, this);
       }
     } else {
-      String tester = WekaPackageManager.PACKAGES_DIR.getAbsolutePath()
-        + File.separator + "wekaPython" + File.separator + "resources"
-        + File.separator + "py" + File.separator + "pyCheck.py";
+      String tester = s_resourceScriptLocation + "pyCheck.py";
 
       ProcessBuilder builder = new ProcessBuilder(pythonCommand, tester);
       Process pyProcess = builder.start();
@@ -362,9 +375,7 @@ public class PythonSession {
    */
   private String getLaunchScript(String pathEntries, String pyScriptName,
     boolean windows, Object... scriptArgs) {
-    String script = WekaPackageManager.PACKAGES_DIR.getAbsolutePath()
-      + File.separator + "wekaPython" + File.separator + "resources"
-      + File.separator + "py" + File.separator + pyScriptName;
+    String script = s_resourceScriptLocation + pyScriptName;
 
     String pathOriginal =
       Environment.getSystemWide().getVariableValue(windows ? "Path" : "PATH");
@@ -470,9 +481,7 @@ public class PythonSession {
     int localPort = m_serverSocket.getLocalPort();
 
     if (startPython) {
-      String serverScript = WekaPackageManager.PACKAGES_DIR.getAbsolutePath()
-        + File.separator + "wekaPython" + File.separator + "resources"
-        + File.separator + "py" + File.separator + "pyServer.py";
+      String serverScript = s_resourceScriptLocation + "pyServer.py";
       ProcessBuilder processBuilder = new ProcessBuilder(m_pythonCommand,
         serverScript, "" + localPort, m_debug ? "debug" : "");
       m_serverProcess = processBuilder.start();
