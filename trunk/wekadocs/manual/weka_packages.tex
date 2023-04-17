@@ -181,7 +181,7 @@ Enhances=packageName1,packageName2,...
 # Related to other packages?
 Related=packageName1,packageName2,...
 
-# Dependencies (format: packageName (equality/inequality version_number)
+# Dependencies (required; format: packageName (equality/inequality version_number)
 Depends=weka (>=3.7.1), packageName1 (=x.y.z), packageName2 (>u.v.w|<=x.y.z),...
 \end{verbatim}}
 
@@ -232,13 +232,15 @@ The \texttt{``PackageURL''} field lists valid URL that points to the
 package zip file. This URL is used by the package manager to download
 and install the package.
 
-The optional \texttt{``Depends''} field gives a comma separated list
+The required \texttt{``Depends''} field gives a comma separated list
 of packages which this package depends on. The name of a package is
 optionally followed by a version number constraint enclosed in
 parenthesis. Valid operators for version number constraints include
 $=, <, >, <=, >=$. The keyword ``weka'' is reserved to refer to the
 base Weka system and can be used to indicate a dependency on a 
-particular version of Weka. For example:
+particular version of Weka. At a minimum, the \texttt{``Depends''} 
+field should list the base version of Weka that the package will 
+operate with. For example:
 
 \begin{verbatim}
   Depends=weka (>=3.7.2), DTNB (=1.0.0)
@@ -255,7 +257,7 @@ states that this package requires a version of Weka between 3.7.1 and
 3.8.0.
 
 \begin{verbatim}
-  Depends=DTNB (<1.5.0|>=2.0.1)
+  Depends=weka (>=3.7.2), DTNB (<1.5.0|>=2.0.1)
 \end{verbatim}
 
 states that this package requires that a version of the DTNB package
