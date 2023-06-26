@@ -95,13 +95,13 @@
   <!-- Compile the java code from ${src}/weka into ${build}/classes -->
   <target name="compile" depends="init_compile, compile-r-api"
    description="Compile package and deposit class files in build/classes">
-    <copy file="${libExt}/javaGD-0.6-4.jar" toDir="${lib}" />
+    <copy file="${libExt}/javaGD-0.6-5.jar" toDir="${lib}" />
     <copy file="${libExt}/JRI.jar" toDir="${lib}" />
     <copy file="${libExt}/JRIEngine.jar" toDir="${lib}" />
-    <copy file="${libExt}/jna-5.11.0.jar" toDir="${lib}" />
-    <copy file="${libExt}/jna-platform-5.11.0.jar" toDir="${lib}" />
+    <copy file="${libExt}/jna-5.13.0.jar" toDir="${lib}" />
+    <copy file="${libExt}/jna-platform-5.13.0.jar" toDir="${lib}" />
     <copy file="${libExt}/xmlpull-1.1.3.1.jar" toDir="${lib}" />
-    <copy file="${libExt}/xstream-1.4.18.jar" toDir="${lib}" />
+    <copy file="${libExt}/xstream-1.4.20.jar" toDir="${lib}" />
     <copy file="${libExt}/kxml2-min-2.3.0.jar" toDir="${lib}" />
     <copy file="${libExt}/mxparser-1.2.2.jar" toDir="${lib}" />
     <javac srcdir="${src}"
