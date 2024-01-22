@@ -15,7 +15,7 @@
 
 /*
  * PropositionalToMultiInstance.java
- * Copyright (C) 2005 University of Waikato, Hamilton, New Zealand
+ * Copyright (C) 2005,2024 University of Waikato, Hamilton, New Zealand
  *
  */
 
@@ -43,15 +43,15 @@ import weka.filters.UnsupervisedFilter;
  * Note: the bag ID attribute must be a nominal attribute
  * <p>
  * <!-- globalinfo-end -->
- * 
+ *
  * <!-- options-start --> Valid options are:
  * </p>
- * 
+ *
  * <pre>
  * -S &lt;num&gt;
  *  The seed for the randomization of the order of bags. (default 1)
  * </pre>
- * 
+ *
  * <pre>
  * -R
  *  Randomizes the order of the produced bags after the generation. (default off)
@@ -64,9 +64,8 @@ import weka.filters.UnsupervisedFilter;
  *
  *
  * <!-- options-end -->
- * 
+ *
  * @author Lin Dong (ld21@cs.waikato.ac.nz)
- * @version $Revision$
  * @see MultiInstanceToPropositional
  */
 public class PropositionalToMultiInstance extends Filter implements
@@ -97,26 +96,26 @@ public class PropositionalToMultiInstance extends Filter implements
 
   /**
    * Returns a string describing this filter
-   * 
+   *
    * @return a description of the filter suitable for displaying in the
    *         explorer/experimenter gui
    */
   public String globalInfo() {
     return "Converts a propositional dataset into a multi-instance "
-      + "dataset (with a relational attribute). When normalizing or standardizing a "
-      + "multi-instance dataset, the MultiInstanceToPropositional filter can be applied "
-      + "first to convert the multi-instance dataset into a propositional "
-      + "instance dataset. After normalization or standardization, we may use "
-      + "this PropositionalToMultiInstance filter to convert the data back to "
-      + "multi-instance format.\n\n"
-      + "Note: the first attribute of the original propositional instance "
-      + "dataset must be a nominal attribute.";
+	     + "dataset (with a relational attribute). When normalizing or standardizing a "
+	     + "multi-instance dataset, the MultiInstanceToPropositional filter can be applied "
+	     + "first to convert the multi-instance dataset into a propositional "
+	     + "instance dataset. After normalization or standardization, we may use "
+	     + "this PropositionalToMultiInstance filter to convert the data back to "
+	     + "multi-instance format.\n\n"
+	     + "Note: the first attribute of the original propositional instance "
+	     + "dataset must be a nominal attribute.";
 
   }
 
   /**
    * Returns an enumeration describing the available options
-   * 
+   *
    * @return an enumeration of all the available options
    */
   @Override
@@ -125,19 +124,19 @@ public class PropositionalToMultiInstance extends Filter implements
 
     result.addElement(new Option(
       "\tDo not weight bags by number of instances they contain."
-        + "\t(default off)", "no-weights", 0, "-no-weights"));
+	+ "\t(default off)", "no-weights", 0, "-no-weights"));
 
     result.addElement(new Option(
       "\tThe seed for the randomization of the order of bags."
-        + "\t(default 1)", "S", 1, "-S <num>"));
+	+ "\t(default 1)", "S", 1, "-S <num>"));
 
     result.addElement(new Option(
       "\tRandomizes the order of the produced bags after the generation."
-        + "\t(default off)", "R", 0, "-R"));
+	+ "\t(default off)", "R", 0, "-R"));
 
     result.addElement(new Option(
-            "\tThe index of the bag ID attribute."
-                    + "\t(default: first)", "B", 1, "-B"));
+      "\tThe index of the bag ID attribute."
+	+ "\t(default: first)", "B", 1, "-B"));
 
     return result.elements();
   }
@@ -145,14 +144,14 @@ public class PropositionalToMultiInstance extends Filter implements
   /**
    * <p>Parses a given list of options.
    * </p>
-   * 
+   *
    * <!-- options-start --> Valid options are:
-   * 
+   *
    * <pre>
    * -S &lt;num&gt;
    *  The seed for the randomization of the order of bags. (default 1)
    * </pre>
-   * 
+   *
    * <pre>
    * -R
    *  Randomizes the order of the produced bags after the generation. (default off)
@@ -164,7 +163,7 @@ public class PropositionalToMultiInstance extends Filter implements
    * </pre>
    *
    * <!-- options-end -->
-   * 
+   *
    * @param options the list of options as an array of strings
    * @throws Exception if an option is not supported
    */
@@ -195,7 +194,7 @@ public class PropositionalToMultiInstance extends Filter implements
 
   /**
    * Gets the current settings of the classifier.
-   * 
+   *
    * @return an array of strings suitable for passing to setOptions
    */
   @Override
@@ -222,7 +221,7 @@ public class PropositionalToMultiInstance extends Filter implements
 
   /**
    * Returns the tip text for this property
-   * 
+   *
    * @return tip text for this property suitable for displaying in the
    *         explorer/experimenter gui
    */
@@ -232,7 +231,7 @@ public class PropositionalToMultiInstance extends Filter implements
 
   /**
    * Sets the new seed for randomizing the order of the generated data
-   * 
+   *
    * @param value the new seed value
    */
   public void setSeed(int value) {
@@ -242,7 +241,7 @@ public class PropositionalToMultiInstance extends Filter implements
   /**
    * Returns the current seed value for randomizing the order of the generated
    * data
-   * 
+   *
    * @return the current seed value
    */
   public int getSeed() {
@@ -279,7 +278,7 @@ public class PropositionalToMultiInstance extends Filter implements
 
   /**
    * Returns the tip text for this property
-   * 
+   *
    * @return tip text for this property suitable for displaying in the
    *         explorer/experimenter gui
    */
@@ -289,7 +288,7 @@ public class PropositionalToMultiInstance extends Filter implements
 
   /**
    * Sets whether the order of the generated data is randomized
-   * 
+   *
    * @param value whether to randomize or not
    */
   public void setRandomize(boolean value) {
@@ -298,7 +297,7 @@ public class PropositionalToMultiInstance extends Filter implements
 
   /**
    * Gets whether the order of the generated is randomized
-   * 
+   *
    * @return true if the order is randomized
    */
   public boolean getRandomize() {
@@ -307,7 +306,7 @@ public class PropositionalToMultiInstance extends Filter implements
 
   /**
    * Returns the tip text for this property
-   * 
+   *
    * @return tip text for this property suitable for displaying in the
    *         explorer/experimenter gui
    */
@@ -317,7 +316,7 @@ public class PropositionalToMultiInstance extends Filter implements
 
   /**
    * Sets whether bags are weighted
-   * 
+   *
    * @param value whether bags are weighted
    */
   public void setDoNotWeightBags(boolean value) {
@@ -326,7 +325,7 @@ public class PropositionalToMultiInstance extends Filter implements
 
   /**
    * Gets whether the bags are weighted
-   * 
+   *
    * @return true if the bags are weighted
    */
   public boolean getDoNotWeightBags() {
@@ -335,7 +334,7 @@ public class PropositionalToMultiInstance extends Filter implements
 
   /**
    * Returns the Capabilities of this filter.
-   * 
+   *
    * @return the capabilities of this object
    * @see Capabilities
    */
@@ -363,7 +362,7 @@ public class PropositionalToMultiInstance extends Filter implements
 
   /**
    * Sets the format of the input instances.
-   * 
+   *
    * @param instanceInfo an Instances object containing the input instance
    *          structure (any instances contained in the object are ignored -
    *          only the structure is required).
@@ -377,14 +376,14 @@ public class PropositionalToMultiInstance extends Filter implements
 
     if (instanceInfo.attribute(m_BagIndicator.getIndex()).type() != Attribute.NOMINAL) {
       throw new Exception(
-        "The bag ID attribute type of the original propositional instance dataset must be nominal!");
+	"The bag ID attribute type of the original propositional instance dataset must be nominal!");
     }
     if (m_BagIndicator.getIndex() == instanceInfo.classIndex()) {
       throw new Exception(
-              "The bag ID cannot be the same as the index of the class attribute!");
+	"The bag ID cannot be the same as the index of the class attribute!");
     }
     if ((m_BagIndicator.getIndex() < 0)
-            || (m_BagIndicator.getIndex() > instanceInfo.numAttributes())) {
+	  || (m_BagIndicator.getIndex() > instanceInfo.numAttributes())) {
       throw new IllegalArgumentException("Bag index out of range!");
     }
 
@@ -437,7 +436,7 @@ public class PropositionalToMultiInstance extends Filter implements
 
   /**
    * adds a new bag out of the given data to the output
-   * 
+   *
    * @param input the intput dataset
    * @param output the dataset this bag is added to
    * @param bagInsts the instances in this bag
@@ -446,30 +445,30 @@ public class PropositionalToMultiInstance extends Filter implements
    * @param bagWeight the weight of the bag
    */
   protected void addBag(Instances input, Instances output, Instances bagInsts,
-    int bagIndex, double classValue, double bagWeight) {
+			int bagIndex, double classValue, double bagWeight) {
 
     Instance newBag = new DenseInstance(output.numAttributes());
     if (m_BagStringAtts != null) {
 
       // copy strings/relational values
       for (int i = 0; i < bagInsts.numInstances(); i++) {
-        RelationalLocator.copyRelationalValues(bagInsts.instance(i), false,
-                input, m_InputRelAtts, bagInsts, m_BagRelAtts);
+	RelationalLocator.copyRelationalValues(bagInsts.instance(i), false,
+	  input, m_InputRelAtts, bagInsts, m_BagRelAtts);
 
-        StringLocator.copyStringValues(bagInsts.instance(i), false, input,
-                m_InputStringAtts, bagInsts, m_BagStringAtts);
+	StringLocator.copyStringValues(bagInsts.instance(i), false, input,
+	  m_InputStringAtts, bagInsts, m_BagStringAtts);
       }
 
       int value = output.attribute(1).addRelation(bagInsts);
       newBag.setValue(0, bagIndex);
       if (input.classIndex() >= 0) {
-        newBag.setValue(2, classValue);
+	newBag.setValue(2, classValue);
       }
       newBag.setValue(1, value);
     } else {
       newBag.setValue(0, bagIndex);
       if (input.classIndex() >= 0) {
-        newBag.setValue(1, classValue);
+	newBag.setValue(1, classValue);
       }
     }
     if (!m_DoNotWeightBags) {
@@ -481,7 +480,7 @@ public class PropositionalToMultiInstance extends Filter implements
   /**
    * Adds an output instance to the queue. The derived class should use this
    * method for each output instance it makes available.
-   * 
+   *
    * @param instance the instance to be added to the queue.
    */
   @Override
@@ -493,10 +492,24 @@ public class PropositionalToMultiInstance extends Filter implements
   }
 
   /**
+   * Checks whether the two class values are the same.
+   *
+   * @param class1	the first class value
+   * @param class2	the second class value
+   * @return		true if the same (or both missing)
+   */
+  protected boolean classValuesEqual(double class1, double class2) {
+    if (Utils.isMissingValue(class1) && Utils.isMissingValue(class2))
+      return true;
+    else
+      return (class1 == class2);
+  }
+
+  /**
    * Signify that this batch of input to the filter is finished. If the filter
    * requires all instances prior to filtering, output() may now be called to
    * retrieve the filtered instances.
-   * 
+   *
    * @return true if there are instances pending output
    * @throws IllegalStateException if no input structure has been defined
    */
@@ -528,56 +541,56 @@ public class PropositionalToMultiInstance extends Filter implements
       Instance inst = null;
       Instance inputInst = input.instance(i);
       if (m_BagStringAtts != null) {
-        // Convert instance into an instance for the bag
-        double[] bagInst = new double[bagInsts.numAttributes()];
-        for (int j = 0; j < inputInst.numValues(); j++) {
-          int index = inputInst.index(j);
-          if (index != input.classIndex() && index != m_BagIndicator.getIndex()) {
+	// Convert instance into an instance for the bag
+	double[] bagInst = new double[bagInsts.numAttributes()];
+	for (int j = 0; j < inputInst.numValues(); j++) {
+	  int index = inputInst.index(j);
+	  if (index != input.classIndex() && index != m_BagIndicator.getIndex()) {
 
-            // Bag instance does not have bag indicator or class attribute!
-            if ((input.classIndex() >= 0) && (index > input.classIndex())) {
-              index--;
-            }
-            if (index > m_BagIndicator.getIndex()) {
-              index--;
-            }
-            bagInst[index] = inputInst.valueSparse(j);
-          }
-        }
-        if (inputInst instanceof DenseInstance) {
-          inst = new DenseInstance(inputInst.weight(), bagInst);
-        } else {
-          inst = new SparseInstance(inputInst.weight(), bagInst);
-        }
-        inst.setDataset(bagInsts);
+	    // Bag instance does not have bag indicator or class attribute!
+	    if ((input.classIndex() >= 0) && (index > input.classIndex())) {
+	      index--;
+	    }
+	    if (index > m_BagIndicator.getIndex()) {
+	      index--;
+	    }
+	    bagInst[index] = inputInst.valueSparse(j);
+	  }
+	}
+	if (inputInst instanceof DenseInstance) {
+	  inst = new DenseInstance(inputInst.weight(), bagInst);
+	} else {
+	  inst = new SparseInstance(inputInst.weight(), bagInst);
+	}
+	inst.setDataset(bagInsts);
       }
 
       // Starting a new bag?
       if (currentBagIndex != bagIndex) {
 
-        // Actually add the completed bag to the output dataset
-        addBag(input, output, bagInsts, (int) bagIndex, classValue, bagWeight);
+	// Actually add the completed bag to the output dataset
+	addBag(input, output, bagInsts, (int) bagIndex, classValue, bagWeight);
 
-        if (m_BagStringAtts != null) {
-          // Start a new bag
-          bagInsts = bagInsts.stringFreeStructure();
-        }
-        bagWeight = 0;
+	if (m_BagStringAtts != null) {
+	  // Start a new bag
+	  bagInsts = bagInsts.stringFreeStructure();
+	}
+	bagWeight = 0;
 
-        // Save bag index and class value
-        bagIndex = currentBagIndex;
-        if (input.classIndex() >= 0) {
-          classValue = input.instance(i).classValue();
-        }
+	// Save bag index and class value
+	bagIndex = currentBagIndex;
+	if (input.classIndex() >= 0) {
+	  classValue = input.instance(i).classValue();
+	}
       } else {
-        if ((input.classIndex() >= 0) && (classValue != input.instance(i).classValue())) {
-          throw new IllegalStateException("All class values in a bag must be the same! New value: " +
-            input.instance(i).toString(input.classIndex()));
-        }
+	if ((input.classIndex() >= 0) && (!classValuesEqual(classValue, input.instance(i).classValue()))) {
+	  throw new IllegalStateException("All class values in a bag must be the same! New value: " +
+					    input.instance(i).toString(input.classIndex()));
+	}
       }
       if (m_BagStringAtts != null) {
-        // Add instance to bag
-        bagInsts.add(inst);
+	// Add instance to bag
+	bagInsts.add(inst);
       }
       bagWeight += inputInst.weight();
     }
@@ -604,7 +617,7 @@ public class PropositionalToMultiInstance extends Filter implements
 
   /**
    * Returns the revision string.
-   * 
+   *
    * @return the revision
    */
   @Override
@@ -614,7 +627,7 @@ public class PropositionalToMultiInstance extends Filter implements
 
   /**
    * Main method for running this filter.
-   * 
+   *
    * @param args should contain arguments to the filter: use -h for help
    */
   public static void main(String[] args) {
