@@ -15,7 +15,7 @@
 
 /*
  * PropositionalToMultiInstance.java
- * Copyright (C) 2005 University of Waikato, Hamilton, New Zealand
+ * Copyright (C) 2005,2024 University of Waikato, Hamilton, New Zealand
  *
  */
 
@@ -66,7 +66,6 @@ import weka.filters.UnsupervisedFilter;
  * <!-- options-end -->
  * 
  * @author Lin Dong (ld21@cs.waikato.ac.nz)
- * @version $Revision$
  * @see MultiInstanceToPropositional
  */
 public class PropositionalToMultiInstance extends Filter implements
@@ -493,6 +492,20 @@ public class PropositionalToMultiInstance extends Filter implements
   }
 
   /**
+   * Checks whether the two class values are the same.
+   *
+   * @param class1	the first class value
+   * @param class2	the second class value
+   * @return		true if the same (or both missing)
+   */
+  protected boolean classValuesEqual(double class1, double class2) {
+    if (Utils.isMissingValue(class1) && Utils.isMissingValue(class2))
+      return true;
+    else
+      return (class1 == class2);
+  }
+
+  /**
    * Signify that this batch of input to the filter is finished. If the filter
    * requires all instances prior to filtering, output() may now be called to
    * retrieve the filtered instances.
@@ -570,7 +583,7 @@ public class PropositionalToMultiInstance extends Filter implements
           classValue = input.instance(i).classValue();
         }
       } else {
-        if ((input.classIndex() >= 0) && (classValue != input.instance(i).classValue())) {
+        if ((input.classIndex() >= 0) && (!classValuesEqual(classValue, input.instance(i).classValue()))) {
           throw new IllegalStateException("All class values in a bag must be the same! New value: " +
             input.instance(i).toString(input.classIndex()));
         }
