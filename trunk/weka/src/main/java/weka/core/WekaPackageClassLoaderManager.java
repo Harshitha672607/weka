@@ -336,8 +336,7 @@ public class WekaPackageClassLoaderManager {
 
   /**
    * Removes the named package classloader from those managed by this class.
-   * Attempts to close the classloader and remove any file locks (under Windows)
-   * that it might be holding
+   * Attempts to close the classloader.
    *
    * @param packageName the name of the package to remove the classloader for
    */
@@ -789,7 +788,13 @@ public class WekaPackageClassLoaderManager {
 
       // ClassLoader.defineClass is a protected method, so we have to make it
       // accessible
-      defineClass.setAccessible(true);
+      try {
+        defineClass.setAccessible(true);
+      } catch (Exception ex) {
+        System.err.println(ex.getMessage());
+        System.err.println("Add --add-opens java.base/java.lang=ALL-UNNAMED as an option after the java command.");
+        return;
+      }
       List<byte[]> failedToInject = new ArrayList<>();
       List<String> classesF = new ArrayList<>();
       boolean cont = true;

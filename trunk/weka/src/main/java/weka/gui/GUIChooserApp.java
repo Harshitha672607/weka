@@ -1602,7 +1602,6 @@ public class GUIChooserApp extends JFrame {
   private void checkExit() {
 
     if (!isVisible() && (m_Frames.size() == 0)) {
-      System.setSecurityManager(null);
       System.exit(0);
     }
   }
@@ -1666,61 +1665,6 @@ public class GUIChooserApp extends JFrame {
       ex.printStackTrace();
     }
 
-    // Save std err and std out because they may be redirected by external code
-    final PrintStream savedStdOut = System.out;
-    final PrintStream savedStdErr = System.err;
-
-    // Set up security manager to intercept System.exit() calls in external code
-    final SecurityManager sm = System.getSecurityManager();
-    System.setSecurityManager(new SecurityManager() {
-      public void checkExit(int status) {
-        if (sm != null) {
-          sm.checkExit(status);
-        }
-
-        // Currently, we are just checking for calls from TigerJython code
-        for (Class cl : getClassContext()) {
-          if (cl.getName().equals("tigerjython.gui.MainWindow")) {
-            for (Frame frame : Frame.getFrames()) {
-              if (frame.getTitle().toLowerCase().startsWith("tigerjython")) {
-                frame.dispose();
-              }
-            }
-
-            // Set std err and std out back to original values
-            System.setOut(savedStdOut);
-            System.setErr(savedStdErr);
-
-            // Make entry in log and
-            /*
-             * weka.core.logging.Logger.log(weka.core.logging.Logger.Level.INFO,
-             * "Intercepted System.exit() from TigerJython. Please ignore");
-             * throw new SecurityException(
-             * "Intercepted System.exit() from TigerJython. Please ignore!");
-             */
-          }
-        }
-
-        weka.core.logging.Logger.log(weka.core.logging.Logger.Level.INFO,
-          "Intercepted System.exit() from a class other than the GUIChooser. "
-            + "Please ignore.");
-        throw new SecurityException("Intercepted System.exit() from "
-          + "a class other than the GUIChooser. Please ignore.");
-      }
-
-      public void checkPermission(Permission perm) {
-        if (sm != null) {
-          sm.checkPermission(perm);
-        }
-      }
-
-      public void checkPermission(Permission perm, Object context) {
-        if (sm != null) {
-          sm.checkPermission(perm, context);
-        }
-      }
-    });
-
     try {
 
       // uncomment to disable the memory management:
@@ -1766,7 +1710,6 @@ public class GUIChooserApp extends JFrame {
               System.err.println("\ndisplayed message:");
               m_Memory.showOutOfMemory();
               System.err.println("\nexiting...");
-              System.setSecurityManager(null);
               System.exit(-1);
             }
             // } catch (InterruptedException ex) {

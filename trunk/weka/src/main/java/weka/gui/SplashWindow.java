@@ -302,8 +302,18 @@ public class SplashWindow extends Window {
    */
   public static void invokeMain(String className, String[] args) {
     try {
-      Class.forName(className).getMethod("main", new Class[] { String[].class })
-        .invoke(null, new Object[] { args });
+      if (className.equals("weka.gui.GUIChooserApp")) {
+        weka.gui.GUIChooserApp.main(args);
+      } else if (className.equals("weka.gui.Workbench")) {
+        weka.gui.Workbench.main(args);
+      } else if (className.equals("weka.gui.knowledgeflow.KnowledgeFlowApp")) {
+        weka.gui.knowledgeflow.KnowledgeFlowApp.main(args);
+      } else if (className.equals("weka.gui.beans.KnowledgeFlowApp")) {
+        weka.gui.beans.KnowledgeFlowApp.main(args);
+      } else { // Resort to reflection as a last attempt (will break across module boundaries if module not opened)
+        Class.forName(className).getMethod("main", new Class[] { String[].class })
+                .invoke(null, new Object[] { args });
+      }
     } catch (Exception e) {
       StringWriter sw = new StringWriter();
       e.printStackTrace(new PrintWriter(sw));
