@@ -95,6 +95,8 @@ fi
 
 # launch class
 "$JCMD" \
+  --enable-native-access=ALL-UNNAMED \
+  --enable-native-access=javafx.graphics \
   --add-opens=java.base/java.lang=ALL-UNNAMED \
   -classpath "$CLASSPATH" \
   $HEAP \
