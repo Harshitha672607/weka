@@ -674,12 +674,12 @@
         <include name="org/**/*"/>
       </patternset>
     </unzip>
-    <unzip src="${lib}/commons-compress-1.21.jar" dest="${build}/classes">
+    <unzip src="${lib}/commons-compress-1.27.1.jar" dest="${build}/classes">
       <patternset>
         <include name="org/**/*"/>
       </patternset>
     </unzip>
-    <unzip src="${lib}/jfilechooser-bookmarks-0.1.9.jar" dest="${build}/classes">
+    <unzip src="${lib}/jfilechooser-bookmarks-0.1.11.jar" dest="${build}/classes">
       <patternset>
         <include name="com/**/*"/>
       </patternset>
@@ -709,7 +709,7 @@
         <include name="javax/**/*"/>
       </patternset>
     </unzip>
-    <unzip src="${lib}/flatlaf-2.0.jar" dest="${build}/classes">
+    <unzip src="${lib}/flatlaf-3.6.1.jar" dest="${build}/classes">
       <patternset>
         <include name="com/**/*"/>
       </patternset>
