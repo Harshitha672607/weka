@@ -93,13 +93,26 @@ else
     HEAP="-Xmx$MEMORY"
 fi
 
+if [[ "$JCMD" ]]; then
+    version=$("$JCMD" -version 2>&1 |  head -1  | cut -d'"' -f2 | sed 's/^1\.//'  | cut -d'.' -f1)
+    if [[ "$version" -gt 16 ]]; then
+	"$JCMD" \
+	    --enable-native-access=ALL-UNNAMED \
+	    --enable-native-access=javafx.graphics \
+	    --add-opens=java.base/java.lang=ALL-UNNAMED \
+	    -classpath "$CLASSPATH" \
+	    $HEAP \
+	    $HEADLESS \
+	    $MAIN \
+	    $ARGS
+    else
+	"$JCMD" \
+	    -classpath "$CLASSPATH" \
+	    $HEAP \
+	    $HEADLESS \
+	    $MAIN \
+	    $ARGS
+    fi
+fi
+
 # launch class
-"$JCMD" \
-  --enable-native-access=ALL-UNNAMED \
-  --enable-native-access=javafx.graphics \
-  --add-opens=java.base/java.lang=ALL-UNNAMED \
-  -classpath "$CLASSPATH" \
-  $HEAP \
-  $HEADLESS \
-  $MAIN \
-  $ARGS
